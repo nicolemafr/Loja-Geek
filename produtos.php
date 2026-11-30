@@ -1,7 +1,19 @@
 <?php
 require "./data/conexao.php";
-$sql = "SELECT produtos.*, categorias.nome AS categoria FROM produtos INNER JOIN categorias ON produtos.id_categoria = categorias.id_categoria";
+$sql = "SELECT produtos.*, categorias.nome AS categoria, NOT EXISTS (SELECT 1 FROM itens_pedido WHERE itens_pedido.id_produto = produtos.id_produto) AS pode_excluir FROM produtos INNER JOIN categorias ON categorias.id_categoria = produtos.id_categoria";
 $resultado = $conn->query($sql);
+if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['excluir_produto'])) {
+    $id = intval($_POST['id_produto']);
+
+    $sqlExcluir = "DELETE FROM produtos WHERE id_produto = ?";
+    $stmt = $conn->prepare($sqlExcluir);
+    $stmt->bind_param("i", $id);
+
+    if ($stmt->execute()) {
+        header("Location: produtos.php");
+        exit;
+    }
+}
 ?>
 
 <!DOCTYPE html>
@@ -64,11 +76,17 @@ $resultado = $conn->query($sql);
 
                             <p class="valor">R$<?= htmlspecialchars($produto['preco']) ?></p>
 
-                            <div class="acoes">
+                            <?php if ($produto['pode_excluir']) { ?>
                                 <div class="acoes">
-                                    <img src="imagens-adim/Lixeira-perfil.png" alt="Excluir">
+                                    <form method="POST" action="produtos.php">
+                                        <input type="hidden" name="id_produto" value="<?= $produto['id_produto'] ?>">
+
+                                        <button type="submit" name="excluir_produto">
+                                            <img src="imagens-adim/Lixeira-perfil.png" alt="Excluir">
+                                        </button>
+                                    </form>
                                 </div>
-                            </div>
+                            <?php } ?>
                         </div>
                     <?php } ?>
                 </div>

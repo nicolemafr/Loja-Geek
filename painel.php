@@ -1,13 +1,17 @@
 <?php
 require "./data/conexao.php";
 $sql = "SELECT produtos.*, categorias.nome AS categoria, NOT EXISTS (SELECT 1 FROM itens_pedido WHERE itens_pedido.id_produto = produtos.id_produto) AS pode_excluir FROM produtos INNER JOIN categorias ON categorias.id_categoria = produtos.id_categoria";
-$resultado = $conn->query($sql);
+
 $sql2 = "Select categorias.nome from produtos inner 
 join categorias on categorias.id_categoria = produtos.id_categoria";
-$resultado2 = $conn->query($sql2);
+
 $sql3 = "SELECT COUNT(*) AS total, SUM(CASE WHEN quantidade_estoque >= 15 THEN 1 ELSE 0 END) AS em_estoque, SUM(CASE WHEN quantidade_estoque BETWEEN 1 AND 14 THEN 1 ELSE 0 END) AS estoque_baixo, SUM(CASE WHEN quantidade_estoque = 0 THEN 1 ELSE 0 END) AS esgotados FROM produtos";
+
+$resultado = $conn->query($sql);
+$resultado2 = $conn->query($sql2);
 $resultado3 = $conn->query($sql3);
 $estoque = $resultado3->fetch_assoc();
+
 if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['excluir_produto'])) {
     $id = intval($_POST['id_produto']);
 
