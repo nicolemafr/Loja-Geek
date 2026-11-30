@@ -1,8 +1,22 @@
 <?php
-
 session_start();
-
 require "./data/conexao.php";
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['remover_produto'])) {
+
+    $id = intval($_POST['id_produto']);
+
+    $carrinho = $_SESSION['carrinho'] ?? [];
+
+    $_SESSION['carrinho'] = array_values(
+        array_filter($carrinho, function ($produto) use ($id) {
+            return $produto != $id;
+        })
+    );
+
+    header("Location: carrinho.php");
+    exit;
+}
 
 $carrinho = $_SESSION['carrinho'] ?? [];
 
@@ -17,21 +31,30 @@ foreach ($carrinho as $idProduto) {
         produtos.imagem2,
         produtos.preco
     FROM produtos
-
     INNER JOIN categorias
     ON categorias.id_categoria = produtos.id_categoria
+    WHERE produtos.id_produto = ?";
 
-    WHERE produtos.id_produto = $idProduto";
+    $stmt = $conn->prepare($sql);
+    $stmt->bind_param("i", $idProduto);
+    $stmt->execute();
 
-    $resultado = $conn->query($sql);
+    $resultado = $stmt->get_result();
 
     if ($resultado && $resultado->num_rows > 0) {
-
         $produto = $resultado->fetch_object();
-
         $produtosCarrinho[] = $produto;
     }
 }
+
+$subtotal = 0;
+
+foreach ($produtosCarrinho as $produto) {
+    $subtotal += $produto->preco;
+}
+
+$entrega = count($produtosCarrinho) > 0 ? 15.90 : 0;
+$total = $subtotal + $entrega;
 ?>
 
 
@@ -95,9 +118,14 @@ foreach ($carrinho as $idProduto) {
 
                     <span class="total"><?= $produto->preco ?></span>
 
-                    <button class="excluir" type="button" data-id="<?= $produto->id_produto ?>">
-                        <img src="imagens/Lixeira.png" alt="">
-                    </button>
+                    <form method="POST">
+                        <input type="hidden" name="id_produto"
+                            value="<?= $produto->id_produto ?>">
+
+                        <button class="excluir" type="submit" name="remover_produto">
+                            <img src="imagens/Lixeira.png" alt="Excluir">
+                        </button>
+                    </form>
                 </div>
             <?php endforeach; ?>
         </div>
@@ -108,29 +136,26 @@ foreach ($carrinho as $idProduto) {
             <div class="bordas">
                 <div class="sub">
                     <h4>Subtotal</h4>
-
-                    <?php if ($produto->preco == 0 || "") { ?>
-                        <p>R$ 00.00</p>
-                    <?php } else { ?>
-                        <p>R$ <?= $produto->preco ?></p>
-                    <?php } ?>
+                    <p>R$ <?= number_format($subtotal, 2, ',', '.') ?></p>
                 </div>
+
                 <div class="entrega">
                     <h4>Entrega</h4>
-                    <p>R$ 15,90</p>
+                    <p>R$ <?= number_format($entrega, 2, ',', '.') ?></p>
                 </div>
             </div>
 
             <div class="Rtotal">
                 <h3>Total</h3>
-
-                <p class="totalp">R$ <?= $produto->preco + 15.90 ?></p>
+                <p class="totalp">
+                    R$ <?= number_format($total, 2, ',', '.') ?>
+                </p>
             </div>
 
             <div class="Rbotao">
                 <img src="imagens/botao-editar.png" alt="">
 
-                <button type="button">
+                <button type="button" <?= empty($produtosCarrinho) ? 'disabled' : '' ?>>
                     FINALIZAR PEDIDO
                 </button>
             </div>
