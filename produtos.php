@@ -21,7 +21,6 @@ require "./data/conexao.php";
 $erro = "";
 
 if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['adicionar_produto'])) {
-
     $nome = trim($_POST['nome']);
     $descricao = trim($_POST['descricao']);
     $preco = str_replace(',', '.', $_POST['preco']);
@@ -100,8 +99,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['adicionar_produto']))
         }
 
         $sql = "INSERT INTO produtos
-                (nome, descricao, preco, quantidade_estoque, imagem, id_categoria, id_subcategoria)
-                VALUES (?, ?, ?, ?, ?, ?, ?)";
+                (nome, descricao, preco, quantidade_estoque, imagem, id_categoria, id_subcategoria) VALUES (?, ?, ?, ?, ?, ?, ?)";
 
         $stmt = $conn->prepare($sql);
 
@@ -129,9 +127,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['adicionar_produto']))
     }
 }
 
-
 $categorias = $conn->query("SELECT * FROM categorias ORDER BY nome");
-
 $subcategorias = $conn->query("SELECT * FROM subcategorias ORDER BY nome");
 ?>
 
