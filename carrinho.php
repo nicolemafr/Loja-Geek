@@ -14,7 +14,7 @@ foreach ($carrinho as $idProduto) {
         produtos.id_produto,
         produtos.nome,
         categorias.nome AS categoria,
-        produtos.imagem,
+        produtos.imagem2,
         produtos.preco
     FROM produtos
 
@@ -74,7 +74,7 @@ foreach ($carrinho as $idProduto) {
 
                     <div class="produto">
                         <section class="prodinfo">
-                            <img src="<?= $produto->imagem ?>" alt="">
+                            <img src="<?= $produto->imagem2 ?>" alt="">
 
                             <div>
                                 <h3><?= $produto->nome ?></h3>
@@ -108,18 +108,23 @@ foreach ($carrinho as $idProduto) {
             <div class="bordas">
                 <div class="sub">
                     <h4>Subtotal</h4>
-                    <p><?= $produto->preco ?></p>
+
+                    <?php if ($produto->preco == 0 || "") { ?>
+                        <p>R$ 00.00</p>
+                    <?php } else { ?>
+                        <p>R$ <?= $produto->preco ?></p>
+                    <?php } ?>
                 </div>
                 <div class="entrega">
                     <h4>Entrega</h4>
-                    <p>R$15,90</p>
+                    <p>R$ 15,90</p>
                 </div>
             </div>
 
             <div class="Rtotal">
                 <h3>Total</h3>
 
-                <p class="totalp"><?= $produto->preco + 15.90 ?></p>
+                <p class="totalp">R$ <?= $produto->preco + 15.90 ?></p>
             </div>
 
             <div class="Rbotao">

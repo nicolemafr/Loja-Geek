@@ -1,14 +1,13 @@
 <?php
 require "./data/conexao.php";
 
-// Captura o ID e força a conversão para número inteiro (proteção mínima)
+
 $id = (int) $_GET['id'];
 
-// O ID é inserido direto na string SQL
 $sql = "SELECT 
     produtos.id_produto,
-    produtos.nome, -- Troque pelo nome real da coluna do produto
-    categorias.nome as categoria, -- Troque pelo nome real da coluna da categoria
+    produtos.nome,
+    categorias.nome as categoria,
     subcategorias.nome as subcategoria,
     produtos.descricao as descricao,
     produtos.imagem as imagem,
@@ -20,15 +19,11 @@ FROM produtos
 INNER JOIN categorias 
     ON categorias.id_categoria = produtos.id_categoria
 INNER JOIN subcategorias 
-    ON subcategorias.id_subcategoria = produtos.id_subcategoria -- Amarrado ao ID do produto ou da subcategoria selecionada
+    ON subcategorias.id_subcategoria = produtos.id_subcategoria
 WHERE produtos.id_produto = $id";
 
-// Executa a query diretamente
 $resultado = $conn->query($sql);
-
-
 $produtoSelecionado = $resultado->fetch_object();
-
 ?>
 
 <!DOCTYPE html>

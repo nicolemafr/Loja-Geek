@@ -40,7 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link rel="stylesheet" href="./css/home.css">
     <link rel="stylesheet" href="./css/editar-Perfil.css">
 
-    <title>Document</title>
+    <title>Editar Perfil</title>
 </head>
 
 <body>
@@ -127,9 +127,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     <?php include("./view/footer.php") ?>
 
-
+    <script  src="./assets/avatar-page.js"></script>
 </body>
-
-<script  src="./assets/avatar-page.js"></script>
 
 </html>
