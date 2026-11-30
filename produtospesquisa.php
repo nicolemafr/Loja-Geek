@@ -1,3 +1,26 @@
+<?php
+require "./data/conexao.php";
+$pesquisa = trim($_GET['pesquisa'] ?? '');
+$categoria = trim($_GET['categoria'] ?? '');
+$preco = isset($_GET['preco']) ? (float) $_GET['preco'] : 500;
+$termo = "%" . $pesquisa . "%";
+
+$sql = "SELECT produtos.*, categorias.nome AS categoria, subcategorias.nome AS subcategoria FROM produtos INNER JOIN categorias ON categorias.id_categoria = produtos.id_categoria LEFT JOIN subcategorias  ON subcategorias.id_subcategoria = produtos.id_subcategoria WHERE ( produtos.nome LIKE ? OR categorias.nome LIKE ? OR subcategorias.nome LIKE ? ) AND (? = '' OR categorias.nome = ?) AND produtos.preco <= ?";
+
+$stmt = $conn->prepare($sql);
+$stmt->bind_param(
+    "sssssd",
+    $termo,
+    $termo,
+    $termo,
+    $categoria,
+    $categoria,
+    $preco
+);
+$stmt->execute();
+$resultado = $stmt->get_result();
+?>
+
 <!DOCTYPE html>
 <html lang="pt-br">
 
@@ -14,35 +37,82 @@
     <?php include "./view/header.php" ?>
 
     <div class="body">
-        <div class="filtro">
+        <form class="filtro" id="formFiltro" method="GET" action="produtospesquisa.php">
+
+            <input type="hidden" name="pesquisa"
+                value="<?= htmlspecialchars($pesquisa) ?>">
+
+            <input type="hidden" name="categoria" id="categoria"
+                value="<?= htmlspecialchars($categoria) ?>">
+
             <h2>CATEGORIAS</h2>
-            <p class="selected">Todos</p>
-            <p>Colecionáveis</p>
-            <p>Vestuário</p>
-            <p>Acessórios</p>
-            <p>Decoração</p>
-            <p>Games</p>
+
+            <button type="button"
+                class="<?= $categoria == '' ? 'selected' : '' ?>"
+                onclick="filtrarCategoria('')">
+                Todos
+            </button>
+
+            <button type="button"
+                class="<?= $categoria == 'Colecionáveis' ? 'selected' : '' ?>"
+                onclick="filtrarCategoria('Colecionáveis')">
+                Colecionáveis
+            </button>
+
+            <button type="button"
+                class="<?= $categoria == 'Mangás' ? 'selected' : '' ?>"
+                onclick="filtrarCategoria('Mangás')">
+                Mangás
+            </button>
+
+            <button type="button"
+                class="<?= $categoria == 'Funko Pop' ? 'selected' : '' ?>"
+                onclick="filtrarCategoria('Funko Pop')">
+                Funko Pop
+            </button>
+
+            <button type="button"
+                class="<?= $categoria == 'Vestuário' ? 'selected' : '' ?>"
+                onclick="filtrarCategoria('Vestuário')">
+                Vestuário
+            </button>
+
+            <button type="button"
+                class="<?= $categoria == 'Acessórios' ? 'selected' : '' ?>"
+                onclick="filtrarCategoria('Acessórios')">
+                Acessórios
+            </button>
+
+            <button type="button"
+                class="<?= $categoria == 'Decoração' ? 'selected' : '' ?>"
+                onclick="filtrarCategoria('Decoração')">
+                Decoração
+            </button>
+
+            <button type="button"
+                class="<?= $categoria == 'Games' ? 'selected' : '' ?>"
+                onclick="filtrarCategoria('Games')">
+                Games
+            </button>
 
             <div class="Fpreco">
                 <h2>Preço</h2>
 
                 <div class="range-container">
-                    <input
-                        type="range"
-                        name="preco"
-                        id="preco"
-                        min="0"
-                        max="500"
-                        step="5"
-                        value="0">
+                    <input type="range" name="preco" id="preco"
+                        min="0" max="500" step="5"
+                        value="<?= $preco ?>">
                 </div>
 
                 <div class="valores">
                     <span>R$ 0</span>
-                    <span>R$ 500</span>
+                    <span id="valorAtual">R$ <?= number_format($preco, 2, ',', '.') ?></span>
                 </div>
             </div>
-        </div>
+
+            <button type="submit" class="Fpreco2">Filtrar preço</button>
+
+        </form>
 
         <section>
             <div class="info-top">
@@ -50,101 +120,59 @@
                     <h2>NAVEGUE</h2>
                     <p>120 produtos encontrados</p>
                 </div>
-
-                <div class="filtro2">
-                    Ordenar por:
-                    <select id="categoria" name="categoria">
-                        <option value="none">Selecione...</option>
-                        <option value="funko pop">Funko Pop</option>
-                        <option value="mangás">Mangás</option>
-                        <option value="vestuário">Vestuário</option>
-                        <option value="decoração">Decoração</option>
-                        <option value="utensílios">Utensílios</option>
-                        <option value="comics">Comics</option>
-                        <option value="cartas">Cartas</option>
-                        <option value="acessórios">Acessórios</option>
-                    </select>
-                </div>
             </div>
 
             <div class="produtos">
-                <div class="produto">
-                    <img src="imagens/produto1.png" alt="">
-                    <h3>Funko Pop Sakura</h3>
-                    <p>Naruto</p>
-                    <h2>R$ 149,90</h2>
-                    <div class="info">
-                        <p> <span></span> Em estoque</p>
-                        <img src="imagens/Carrinho 2.png" alt="">
+
+                <?php if ($resultado && $resultado->num_rows > 0) { ?>
+
+                    <?php while ($produto = $resultado->fetch_assoc()) { ?>
+                        <div class="produto">
+                            <img src="<?= htmlspecialchars($produto['imagem2']) ?>" alt="">
+
+                            <h3><?= htmlspecialchars($produto['nome']) ?></h3>
+
+                            <p><?= htmlspecialchars($produto['categoria'] ?? '') ?></p>
+
+                            <h2>
+                                R$ <?= number_format($produto['preco'], 2, ',', '.') ?>
+                            </h2>
+
+                            <div class="info">
+                                <?php if ($produto['quantidade_estoque'] > 0) { ?>
+                                    <p><span></span> Em estoque</p>
+                                <?php } else { ?>
+                                    <p><span></span> Esgotado</p>
+                                <?php } ?>
+
+                                <button class="BtnCarrinho" data-id="<?= $produto['id_produto'] ?>">
+                                    <img src="imagens/Carrinho 2.png" alt="Carrinho">
+                                </button>
+                            </div>
+                        </div>
+                    <?php } ?>
+
+                <?php } else { ?>
+
+                    <div class="sem-resultados">
+                        <h2>Nada encontrado!</h2>
+                        <p>Não encontramos produtos com esse nome.</p>
                     </div>
-                </div>
 
-                <div class="produto">
-                    <img src="imagens/produto1.png" alt="">
-                    <h3>Funko Pop Sakura</h3>
-                    <p>Naruto</p>
-                    <h2>R$ 149,90</h2>
-                    <div class="info">
-                        <p> <span></span> Em estoque</p>
-                        <img src="imagens/Carrinho 2.png" alt="">
-                    </div>
-                </div>
-
-                <div class="produto">
-                    <img src="imagens/produto1.png" alt="">
-                    <h3>Funko Pop Sakura</h3>
-                    <p>Naruto</p>
-                    <h2>R$ 149,90</h2>
-                    <div class="info">
-                        <p> <span></span> Em estoque</p>
-                        <img src="imagens/Carrinho 2.png" alt="">
-                    </div>
-                </div>
-
-                <div class="produto">
-                    <img src="imagens/produto1.png" alt="">
-                    <h3>Funko Pop Sakura</h3>
-                    <p>Naruto</p>
-                    <h2>R$ 149,90</h2>
-                    <div class="info">
-                        <p> <span></span> Em estoque</p>
-                        <img src="imagens/Carrinho 2.png" alt="">
-                    </div>
-                </div>
-
-                <div class="produto">
-                    <img src="imagens/produto1.png" alt="">
-                    <h3>Funko Pop Sakura</h3>
-                    <p>Naruto</p>
-                    <h2>R$ 149,90</h2>
-                    <div class="info">
-                        <p> <span></span> Em estoque</p>
-                        <img src="imagens/Carrinho 2.png" alt="">
-                    </div>
-                </div>
-
-                <div class="produto">
-                    <img src="imagens/produto1.png" alt="">
-                    <h3>Funko Pop Sakura</h3>
-                    <p>Naruto</p>
-                    <h2>R$ 149,90</h2>
-                    <div class="info">
-                        <p> <span></span> Em estoque</p>
-                        <img src="imagens/Carrinho 2.png" alt="">
-                    </div>
-                </div>
-
-            </div>
-
-            <div class="numeracao">
-                <p class="selected">1</p>
-                <p>2</p>
-                <p>3</p>
-                <p>...</p>
+                <?php } ?>
             </div>
         </section>
     </div>
+
     <?php include "./view/footer.php" ?>
+
+    <script src="./assets/carrinho.js"></script>
+    <script>
+        function filtrarCategoria(categoria) {
+            document.getElementById("categoria").value = categoria;
+            document.getElementById("formFiltro").submit();
+        }
+    </script>
 </body>
 
 </html>

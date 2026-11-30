@@ -18,8 +18,12 @@ $carrinho = $_SESSION['carrinho'] ?? [];
 
 $produtosCarrinho = [];
 
+<<<<<<< HEAD
 foreach ($carrinho as $idProduto => $quantidade) {
 
+=======
+foreach ($carrinho as $idProduto) {
+>>>>>>> 68ff03344011c2b43bd9d4a7545970f3e089b125
     $sql = "SELECT
         produtos.id_produto,
         produtos.nome,
@@ -46,11 +50,9 @@ foreach ($carrinho as $idProduto => $quantidade) {
 }
 
 $subtotal = 0;
-
 foreach ($produtosCarrinho as $produto) {
     $subtotal += $produto->preco * $produto->quantidadeCarrinho;
 }
-
 $entrega = count($produtosCarrinho) > 0 ? 15.90 : 0;
 $total = $subtotal + $entrega;
 ?>

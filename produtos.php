@@ -43,21 +43,6 @@ $resultado = $conn->query($sql);
             <h2>NAVEGUE</h2>
             <p>120 produtos encontrados</p>
         </div>
-
-        <div class="filtro">
-            Ordenar por:
-            <select id="categoria" name="categoria">
-                <option value="none">Selecione...</option>
-                <option value="funko pop">Funko Pop</option>
-                <option value="mangás">Mangás</option>
-                <option value="vestuário">Vestuário</option>
-                <option value="decoração">Decoração</option>
-                <option value="utensílios">Utensílios</option>
-                <option value="comics">Comics</option>
-                <option value="cartas">Cartas</option>
-                <option value="acessórios">Acessórios</option>
-            </select>
-        </div>
     </div>
 
     <div class="produtos">
