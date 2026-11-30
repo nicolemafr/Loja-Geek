@@ -122,7 +122,7 @@ header {
             transform: translateY(-100%);
 
             right: 2%;
-            top: 0;
+            top: -10px;
 
             display: flex;
             flex-direction: column;

@@ -6,9 +6,9 @@ BotoesCarrinho.forEach((botao) => {
 
         const idProduto = botao.dataset.id;
 
-        fetch("carrinho.php?id=" + idProduto);
+        fetch("adicionar-carrinho.php?id=" + idProduto);
 
-        alert("Produto adicionado ao carrinho! ");
+        alert("Produto adicionado ao carrinho!");
 
     });
 

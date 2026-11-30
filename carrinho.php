@@ -1,9 +1,40 @@
 <?php
 
-    session_start();
-    
+session_start();
 
-    ?>
+require "./data/conexao.php";
+
+$carrinho = $_SESSION['carrinho'] ?? [];
+
+$produtosCarrinho = [];
+
+foreach ($carrinho as $idProduto) {
+
+    $sql = "SELECT
+        produtos.id_produto,
+        produtos.nome,
+        categorias.nome AS categoria,
+        produtos.imagem,
+        produtos.preco
+    FROM produtos
+
+    INNER JOIN categorias
+    ON categorias.id_categoria = produtos.id_categoria
+
+    WHERE produtos.id_produto = $idProduto";
+
+    $resultado = $conn->query($sql);
+
+    if ($resultado && $resultado->num_rows > 0) {
+
+        $produto = $resultado->fetch_object();
+
+        $produtosCarrinho[] = $produto;
+    }
+}
+?>
+
+
 <!DOCTYPE html>
 <html lang="pt-br">
 
@@ -24,7 +55,7 @@
     <div class="info">
         <h1>MEU CARRINHO</h1>
 
-        <p>Continuar comprando</p>
+        <a href="/produtos.php">Continuar comprando</a>
     </div>
 
     <section>
@@ -37,35 +68,38 @@
                 <span></span>
             </div>
 
-            <div class="item">
 
-                <div class="produto">
-                    <section class="prodinfo">
-                        <img src="imagens/produto1.png" alt="Funko Pop Sakura">
+            <?php foreach ($produtosCarrinho as $produto): ?>
+                <div class="item">
 
-                        <div>
-                            <h3>Funko Pop Sakura</h3>
-                            <h4>Funko Pop</h4>
-                        </div>
-                    </section>
+                    <div class="produto">
+                        <section class="prodinfo">
+                            <img src="<?= $produto->imagem ?>" alt="">
+
+                            <div>
+                                <h3><?= $produto->nome ?></h3>
+                                <h4><?= $produto->categoria ?></h4>
+                            </div>
+                        </section>
+                    </div>
+
+                    <span class="preco"><?= $produto->preco ?></span>
+
+                    <div class="quantidade">
+                        <img src="imagens/Botao-carrinho.png" alt="">
+
+                        <button type="button">-</button>
+                        <span>1</span>
+                        <button type="button">+</button>
+                    </div>
+
+                    <span class="total"><?= $produto->preco ?></span>
+
+                    <button class="excluir" type="button" data-id="<?= $produto->id_produto ?>">
+                        <img src="imagens/Lixeira.png" alt="">
+                    </button>
                 </div>
-
-                <span class="preco">R$149,99</span>
-
-                <div class="quantidade">
-                    <img src="imagens/Botao-carrinho.png" alt="">
-
-                    <button type="button">-</button>
-                    <span>1</span>
-                    <button type="button">+</button>
-                </div>
-
-                <span class="total">R$149,99</span>
-
-                <button class="excluir" type="button" aria-label="Excluir produto">
-                    <img src="imagens/Lixeira.png" alt="">
-                </button>
-            </div>
+            <?php endforeach; ?>
         </div>
 
         <div class="resumo">
@@ -74,7 +108,7 @@
             <div class="bordas">
                 <div class="sub">
                     <h4>Subtotal</h4>
-                    <p>R$309,70</p>
+                    <p><?= $produto->preco ?></p>
                 </div>
                 <div class="entrega">
                     <h4>Entrega</h4>
@@ -85,7 +119,7 @@
             <div class="Rtotal">
                 <h3>Total</h3>
 
-                <p class="totalp">R$325,60</p>
+                <p class="totalp"><?= $produto->preco + 15.90 ?></p>
             </div>
 
             <div class="Rbotao">
@@ -99,6 +133,7 @@
     </section>
 
     <?php include "./view/footer.php" ?>
+    <script src="excluir-item.js"></script>
 </body>
 
 </html>
