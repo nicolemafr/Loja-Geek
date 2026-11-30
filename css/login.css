@@ -47,6 +47,15 @@ body {
                 gap: 5px;
                 color: white;
 
+                a {
+                    text-decoration: none;
+                    font-family: 'Press Start 2P', display;
+                    color: #F3F39C;
+                    font-size: 10px;
+                    margin-top: 10px;
+                    cursor: pointer;
+                }
+
                 input {
                     padding: 10px 20px;
                     border-radius: 12px;

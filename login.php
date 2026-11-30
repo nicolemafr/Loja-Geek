@@ -58,6 +58,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             <div>
                 <label for="senha">SENHA</label>
                 <input type="password" class="<?php echo $classe_erro; ?>" name="senha" id="senha" autocomplete="off" required placeholder="Ex.: 123456">
+                <a href="cadastrar.php">Crie uma conta</a>
             </div>
 
             <button type="submit"> <img src="imagens/botao-editar.png" alt=""> LOGIN</button>
