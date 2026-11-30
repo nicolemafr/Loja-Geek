@@ -2,8 +2,10 @@
 $id = $_GET['id'];
 $sql = "SELECT itens_pedido.*, produtos.nome AS produto, categorias.nome AS categoria, pedidos.data_pedido as data FROM itens_pedido INNER JOIN produtos ON itens_pedido.id_produto = produtos.id_produto INNER JOIN categorias ON produtos.id_categoria = categorias.id_categoria INNER JOIN pedidos ON itens_pedido.id_pedido = pedidos.id_pedido WHERE itens_pedido.id_pedido =$id";
 $sql2 = "select nome, email from usuarios where id_usuario = $id";
+$sql3 = "select * from pedidos where id_usuario = $id";
 $resultado = $conn->query($sql);
 $resultado2 = $conn->query($sql2);
+$resultado3 = $conn->query($sql3);
 $dados = $resultado2->fetch_assoc();
 ?>
 
@@ -53,16 +55,16 @@ $dados = $resultado2->fetch_assoc();
 
                 <div class="itens">
                     <?php for ($i = 0; $i < $resultado->num_rows; $i++) {
-                    $pedido = $resultado->fetch_assoc(); ?>
-                    <p><?= htmlspecialchars($pedido['id_pedido']) ?></p>
+                        $pedido = $resultado->fetch_assoc(); ?>
+                        <p><?= htmlspecialchars($pedido['id_pedido']) ?></p>
 
-                    <p class="prodN"><?= htmlspecialchars($pedido['produto']) ?></p>
+                        <p class="prodN"><?= htmlspecialchars($pedido['produto']) ?></p>
 
-                    <p><?= htmlspecialchars($pedido['categoria']) ?></p>
+                        <p><?= htmlspecialchars($pedido['categoria']) ?></p>
 
-                    <p><?= htmlspecialchars($pedido['data']) ?></p>
+                        <p><?= htmlspecialchars($pedido['data']) ?></p>
 
-                    <p>R$<?= htmlspecialchars($pedido['subtotal']) ?></p>
+                        <p>R$<?= htmlspecialchars($pedido['subtotal']) ?></p>
                     <?php } ?>
                 </div>
 
@@ -72,7 +74,11 @@ $dados = $resultado2->fetch_assoc();
                 <div class="QuanC">
                     <h2>Quantidade de Compras</h2>
 
-                    <h2>5 vezes</h2>
+                    <?php if ($resultado->num_rows == 1) { ?>
+                        <h2><?= $resultado3->num_rows ?> vez</h2>
+                    <?php } else { ?>
+                        <h2><?= $resultado3->num_rows ?> vezes</h2>
+                    <?php } ?>
                 </div>
                 <div class="Total">
                     <h2>Total de Gasto</h2>

@@ -56,10 +56,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['excluir_produto'])) {
         <main>
             <h1>GERENCIAR ESTOQUE</h1>
 
-            <button type="submit" class="adicionar">
+            <a href="produtos.php" class="adicionar">
                 ADICIONAR PRODUTO +
                 <img src="imagens-adim/Botão8.png" alt="" class="AddF">
-            </button>
+            </a>
 
             <div class="caixas">
                 <div class="caixa">
