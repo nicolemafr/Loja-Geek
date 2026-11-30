@@ -3,21 +3,6 @@ include "./data/conexao.php";
 session_start();
 $nome = $_SESSION["usuario_nome"] ?? "Usuário";
 $paginaAtual = basename($_SERVER['PHP_SELF']);
-
-$busca = trim($_GET['busca'] ?? '');
-if ($busca != '') {
-    $sql = "SELECT produtos.*, categorias.nome AS categoria FROM produtos INNER JOIN categorias ON categorias.id_categoria = produtos.id_categoria WHERE produtos.nome LIKE ? OR categorias.nome LIKE ?";
-
-    $stmt = $conn->prepare($sql);
-    $pesquisa = "%" . $busca . "%";
-    $stmt->bind_param("ss", $pesquisa, $pesquisa);
-    $stmt->execute();
-    $resultado = $stmt->get_result();
-    header("Location: produtospesquisa.php?pesquisa=$pesquisa");
-
-} else {
-    $resultado = $conn->query("SELECT produtos.*, categorias.nome AS categoria FROM produtos INNER JOIN categorias ON categorias.id_categoria = produtos.id_categoria");
-}
 ?>
 
 <header>
@@ -36,17 +21,16 @@ if ($busca != '') {
         </a>
     </nav>
 
-    <form class="meio-header" action="produtos.php" method="GET">
-    <img src="./imagens/Barra-Lupa.png" alt="Lupa">
+    <form class="meio-header" action="produtospesquisa.php" method="GET">
+        <img src="./imagens/Barra-Lupa.png" alt="Lupa">
 
-    <input
-        placeholder="Buscar Produtos..."
-        id="barraPesquisa"
-        name="busca"
-        type="text"
-        value="<?= htmlspecialchars($_GET['busca'] ?? '') ?>"
-    >
-</form>
+        <input
+            placeholder="Buscar Produtos..."
+            id="barraPesquisa"
+            name="pesquisa"
+            type="text"
+            required>
+    </form>
 
     <div class="direita-header">
         <a href="/carrinho.php">

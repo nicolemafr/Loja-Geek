@@ -1,3 +1,21 @@
+<?php
+require "./data/conexao.php";
+
+$pesquisa = trim($_GET['pesquisa'] ?? '');
+
+$resultado = null;
+
+if ($pesquisa !== '') {
+    $sql = "SELECT produtos.*, categorias.nome AS categoria FROM produtos INNER JOIN categorias ON categorias.id_categoria = produtos.id_categoria WHERE produtos.nome LIKE ? OR categorias.nome LIKE ?";
+
+    $stmt = $conn->prepare($sql);
+    $termo = "%" . $pesquisa . "%";
+    $stmt->bind_param("ss", $termo, $termo);
+    $stmt->execute();
+    $resultado = $stmt->get_result();
+}
+?>
+
 <!DOCTYPE html>
 <html lang="pt-br">
 
@@ -68,17 +86,41 @@
             </div>
 
             <div class="produtos">
-                
-                <div class="produto">
-                    <img src="imagens/produto1.png" alt="">
-                    <h3>Funko Pop Sakura</h3>
-                    <p>Naruto</p>
-                    <h2>R$ 149,90</h2>
-                    <div class="info">
-                        <p> <span></span> Em estoque</p>
-                        <img src="imagens/Carrinho 2.png" alt="">
+
+                <?php if ($resultado && $resultado->num_rows > 0) { ?>
+
+                    <?php while ($produto = $resultado->fetch_assoc()) { ?>
+                        <div class="produto">
+                            <img src="<?= htmlspecialchars($produto['imagem2']) ?>" alt="">
+
+                            <h3><?= htmlspecialchars($produto['nome']) ?></h3>
+
+                            <p><?= htmlspecialchars($produto['categoria'] ?? '') ?></p>
+
+                            <h2>
+                                R$ <?= number_format($produto['preco'], 2, ',', '.') ?>
+                            </h2>
+
+                            <div class="info">
+                                <?php if ($produto['quantidade_estoque'] > 0) { ?>
+                                    <p><span></span> Em estoque</p>
+                                <?php } else { ?>
+                                    <p><span></span> Esgotado</p>
+                                <?php } ?>
+
+                                <img src="imagens/Carrinho 2.png" alt="Carrinho">
+                            </div>
+                        </div>
+                    <?php } ?>
+
+                <?php } else { ?>
+
+                    <div class="sem-resultados">
+                        <h2>Nada encontrado!</h2>
+                        <p>Não encontramos produtos com esse nome.</p>
                     </div>
-                </div>
+
+                <?php } ?>
 
             </div>
 
