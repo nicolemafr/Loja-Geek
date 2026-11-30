@@ -247,3 +247,9 @@ section {
     font-weight: 800;
     width: 100%;
 }
+
+.BtnCarrinho {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}

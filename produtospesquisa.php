@@ -120,21 +120,6 @@ $resultado = $stmt->get_result();
                     <h2>NAVEGUE</h2>
                     <p>120 produtos encontrados</p>
                 </div>
-
-                <div class="filtro2">
-                    Ordenar por:
-                    <select id="categoria" name="categoria">
-                        <option value="none">Selecione...</option>
-                        <option value="funko pop">Funko Pop</option>
-                        <option value="mangás">Mangás</option>
-                        <option value="vestuário">Vestuário</option>
-                        <option value="decoração">Decoração</option>
-                        <option value="utensílios">Utensílios</option>
-                        <option value="comics">Comics</option>
-                        <option value="cartas">Cartas</option>
-                        <option value="acessórios">Acessórios</option>
-                    </select>
-                </div>
             </div>
 
             <div class="produtos">
@@ -160,7 +145,9 @@ $resultado = $stmt->get_result();
                                     <p><span></span> Esgotado</p>
                                 <?php } ?>
 
-                                <img src="imagens/Carrinho 2.png" alt="Carrinho">
+                                <button class="BtnCarrinho" data-id="<?= $produto['id_produto'] ?>">
+                                    <img src="imagens/Carrinho 2.png" alt="Carrinho">
+                                </button>
                             </div>
                         </div>
                     <?php } ?>
@@ -179,6 +166,7 @@ $resultado = $stmt->get_result();
 
     <?php include "./view/footer.php" ?>
 
+    <script src="./assets/carrinho.js"></script>
     <script>
         function filtrarCategoria(categoria) {
             document.getElementById("categoria").value = categoria;
