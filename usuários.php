@@ -2,6 +2,18 @@
 require "./data/conexao.php";
 $sql = "Select * from usuarios";
 $resultado = $conn->query($sql);
+if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['excluir_usuario'])) {
+    $id = intval($_POST['id_usuario']);
+
+    $sqlExcluir = "DELETE FROM usuarios WHERE id_usuario= ?";
+    $stmt = $conn->prepare($sqlExcluir);
+    $stmt->bind_param("i", $id);
+
+    if ($stmt->execute()) {
+        header("Location: usuários.php");
+        exit;
+    }
+}
 ?>
 
 <!DOCTYPE html>
@@ -58,7 +70,13 @@ $resultado = $conn->query($sql);
                             <p>Usuário</p>
                         <?php } ?>
 
-                        <img src="imagens-adim/Lixeira-perfil.png" alt="Excluir">
+                        <form method="POST" action="usuários.php">
+                            <input type="hidden" name="id_usuario" value="<?= $usuario['id_usuario'] ?>">
+
+                            <button type="submit" name="excluir_usuario">
+                                <img src="imagens-adim/Lixeira-perfil.png" alt="Excluir">
+                            </button>
+                        </form>
                     </a>
                 <?php } ?>
             </div>

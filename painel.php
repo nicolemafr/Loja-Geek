@@ -109,8 +109,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['excluir_produto'])) {
                         <?php if ($produto['pode_excluir']) { ?>
                             <div class="acoes">
                                 <form method="POST" action="painel.php">
-                                    <input type="hidden" name="id_produto"
-                                        value="<?= $produto['id_produto'] ?>">
+                                    <input type="hidden" name="id_produto" value="<?= $produto['id_produto'] ?>">
 
                                     <button type="submit" name="excluir_produto">
                                         <img src="imagens-adim/Lixeira-perfil.png" alt="Excluir">
