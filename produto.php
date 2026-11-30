@@ -59,7 +59,7 @@ $produtoSelecionado = $resultado->fetch_object();
         <div class="infoProduto">
 
             <div class="text-info">
-                <h1><?= $produtoSelecionado->nome ?></h1>
+                <h1><<?= $produtoSelecionado->nome ?></h1>
                 <p class="categoriatext"><?= $produtoSelecionado->subcategoria ?></p>
                 <h2 class="h2"><?= $produtoSelecionado->descricao ?></h2>
                 <div class="promo-card">
@@ -92,10 +92,10 @@ $produtoSelecionado = $resultado->fetch_object();
                 </div>
             </div>
             <div class="btns">
-                <a class="btn1" href="">
+                <a class="btn1" href="/compra.php">
                     <p>COMPRAR AGORA</p>
                 </a>
-                <a class="btn2" href="">
+                <a class="btn2" id="btnAdicionarCarrinho" href="/adicionar-carrinho.php" data-id="<?= $id ?>">
                     <p>ADICIONAR AO CARRINHO</p>
                 </a>
             </div>

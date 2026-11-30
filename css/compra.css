@@ -66,9 +66,9 @@ body {
 
         input {
             padding: 10px 15px;
-            width: 45%;
+            width: 100%;
             background: transparent;
-            border: 2px solid #181620;
+            border: 2px solid #AC91CD;
             border-radius: 10px;
             color: white;
         }
@@ -112,9 +112,9 @@ body {
 
         input {
             padding: 10px 15px;
-            width: 45%;
+            width: 100%;
             background: transparent;
-            border: 2px solid #181620;
+            border: 2px solid #AC91CD;
             border-radius: 10px;
             color: white;
         }
@@ -127,13 +127,14 @@ body {
         text-decoration: underline;
         position: absolute;
         right: -250px;
-        bottom: 60px;
+        bottom: 18px;
     }
 }
 
 .paga {
-    width: 85%;
+    width: 80%;
     margin: 0 auto;
+    
     display: flex;
     flex-direction: column;
     padding: 25px;

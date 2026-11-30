@@ -191,25 +191,25 @@
 
         <div class="caixas-carrossel">
             <div class="caixa">
-                <img src="https://placehold.co/200x300" alt="">
+                <video src="./videos/unboxing-sakura.mp4" autoplay loop></video>
             </div>
             <div class="caixa">
-                <img src="https://placehold.co/200x300" alt="">
+                <video src="./videos/unboxing-naruto.mp4" autoplay loop></video>
             </div>
             <div class="caixa">
-                <img src="https://placehold.co/200x300" alt="">
+                <video src="./videos/unboxing-mascara.mp4" autoplay  loop></video>
             </div>
             <div class="caixa">
-                <video src="./videos/unboxing-naruto.mp4" controls loop></video>
+                <video src="./videos/unboxing-harryPotter.mp4" autoplay loop></video>
             </div>
             <div class="caixa">
-                <img src="https://placehold.co/200x300" alt="">
+                <video src="./videos/unboxing-colar.mp4" autoplay loop></video>
             </div>
             <div class="caixa">
-                <img src="https://placehold.co/200x300" alt="">
+                <video src="./videos/unboxing-Pokemon.mp4" autoplay loop></video>
             </div>
             <div class="caixa">
-                <img src="https://placehold.co/200x300" alt="">
+                <video src="./videos/unboxing-homemAranha.mp4" autoplay loop></video>
             </div>
         </div>
 
