@@ -68,61 +68,7 @@
             </div>
 
             <div class="produtos">
-                <div class="produto">
-                    <img src="imagens/produto1.png" alt="">
-                    <h3>Funko Pop Sakura</h3>
-                    <p>Naruto</p>
-                    <h2>R$ 149,90</h2>
-                    <div class="info">
-                        <p> <span></span> Em estoque</p>
-                        <img src="imagens/Carrinho 2.png" alt="">
-                    </div>
-                </div>
-
-                <div class="produto">
-                    <img src="imagens/produto1.png" alt="">
-                    <h3>Funko Pop Sakura</h3>
-                    <p>Naruto</p>
-                    <h2>R$ 149,90</h2>
-                    <div class="info">
-                        <p> <span></span> Em estoque</p>
-                        <img src="imagens/Carrinho 2.png" alt="">
-                    </div>
-                </div>
-
-                <div class="produto">
-                    <img src="imagens/produto1.png" alt="">
-                    <h3>Funko Pop Sakura</h3>
-                    <p>Naruto</p>
-                    <h2>R$ 149,90</h2>
-                    <div class="info">
-                        <p> <span></span> Em estoque</p>
-                        <img src="imagens/Carrinho 2.png" alt="">
-                    </div>
-                </div>
-
-                <div class="produto">
-                    <img src="imagens/produto1.png" alt="">
-                    <h3>Funko Pop Sakura</h3>
-                    <p>Naruto</p>
-                    <h2>R$ 149,90</h2>
-                    <div class="info">
-                        <p> <span></span> Em estoque</p>
-                        <img src="imagens/Carrinho 2.png" alt="">
-                    </div>
-                </div>
-
-                <div class="produto">
-                    <img src="imagens/produto1.png" alt="">
-                    <h3>Funko Pop Sakura</h3>
-                    <p>Naruto</p>
-                    <h2>R$ 149,90</h2>
-                    <div class="info">
-                        <p> <span></span> Em estoque</p>
-                        <img src="imagens/Carrinho 2.png" alt="">
-                    </div>
-                </div>
-
+                
                 <div class="produto">
                     <img src="imagens/produto1.png" alt="">
                     <h3>Funko Pop Sakura</h3>
