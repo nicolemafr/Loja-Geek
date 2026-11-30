@@ -1,5 +1,36 @@
+<?php
+require "./data/conexao.php";
+session_start();
+$mensagem_erro = "";
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $id = $_SESSION["usuario_id"];
+    $nome = trim($_POST['nome']);
+    $email = trim($_POST['email']);
+    $senha = trim($_POST['senha']);
+
+    if ($nome == '' || $email == '' || $senha == '') {
+        $mensagem_erro = 'Preencha todos os campos';
+    } else {
+        $sql = "UPDATE usuarios SET nome = ?, email = ?, senha = ? WHERE id_usuario = ?";
+        $stmt = $conn->prepare($sql);
+        $stmt->bind_param("sssi", $nome, $email, $senha, $id);
+
+        try {
+            $stmt->execute();
+            $_SESSION["usuario_nome"] = $nome;
+            header("Location: home.php");
+            exit;
+
+        } catch (mysqli_sql_exception $e) {
+            $mensagem_erro = $e->getCode() === 1062 ? "Email já cadastrado" : "Erro ao atualizar";
+        }
+    }
+}
+?>
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 
 <head>
     <meta charset="UTF-8">
@@ -31,11 +62,11 @@
                 <input placeholder="Altere aqui o seu email" type="email" name="email" id="email" required>
                 <label for="">MUDAR SENHA</label>
                 <input placeholder="Altere aqui sua senha" type="password" name="senha" id="senha" required>
+                
+                <div class="btn-editar">
+                    <button type="submit" class="btn-alterar"> ALTERAR </button>
+                </div>
             </form>
-
-            <div class="btn-editar"></div><a class="btn-alterar" href="">
-                <p>ALTERAR</p>
-            </a>
 
         </div>
 

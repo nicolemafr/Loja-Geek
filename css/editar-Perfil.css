@@ -82,13 +82,17 @@
     .btn-editar{
         display: flex;
         justify-content: center;
-        align-items: center;
+        margin-top: 15px;
+        width: 600px;
+        background-position: center;
+        background-image: url(/imagens/botao-editar.png);
+        background-size: cover;
+        height: 50px;
     }
 
     a {
         display: flex;
         justify-content: center;
-
         gap: 12px;
         width: 100%;
         background-image: url(/imagens/botao-editar.png);
@@ -186,6 +190,16 @@
 
 }
 
+.btn-alterar{
+    width: 580px;
+    background: transparent;
+    border: none;
+    font-family: "Montserrat";
+    color: white;
+    font-weight: bold;
+    font-size: 20px;
+    margin-top: -10px;
+}
 
 #avatar1{
     display: none;

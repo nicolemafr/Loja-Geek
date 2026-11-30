@@ -1,5 +1,5 @@
 <?php
-session_start();    
+session_start();
 require "./data/conexao.php";
 $mensagem_erro = "";
 $classe_erro = "";
@@ -18,9 +18,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $usuario = $resultado->fetch_object();
 
     if ($usuario) {
-        $_SESSION["usuario_id"] = $usuario->id;
+        $_SESSION["usuario_id"] = $usuario->id_usuario;
         $_SESSION["usuario_nome"] = $usuario->nome;
-        header("Location: /home.php");
+        header("Location: home.php");
         exit;
     } else {
         $mensagem_erro = "Credenciais invalidas";
