@@ -29,6 +29,7 @@ $paginaAtual = basename($_SERVER['PHP_SELF']);
             id="barraPesquisa"
             name="pesquisa"
             type="text"
+            autocomplete="off"
             required>
     </form>
 

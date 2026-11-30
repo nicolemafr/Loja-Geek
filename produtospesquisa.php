@@ -1,19 +1,24 @@
 <?php
 require "./data/conexao.php";
-
 $pesquisa = trim($_GET['pesquisa'] ?? '');
+$categoria = trim($_GET['categoria'] ?? '');
+$preco = isset($_GET['preco']) ? (float) $_GET['preco'] : 500;
+$termo = "%" . $pesquisa . "%";
 
-$resultado = null;
+$sql = "SELECT produtos.*, categorias.nome AS categoria, subcategorias.nome AS subcategoria FROM produtos INNER JOIN categorias ON categorias.id_categoria = produtos.id_categoria LEFT JOIN subcategorias  ON subcategorias.id_subcategoria = produtos.id_subcategoria WHERE ( produtos.nome LIKE ? OR categorias.nome LIKE ? OR subcategorias.nome LIKE ? ) AND (? = '' OR categorias.nome = ?) AND produtos.preco <= ?";
 
-if ($pesquisa !== '') {
-    $sql = "SELECT produtos.*, categorias.nome AS categoria FROM produtos INNER JOIN categorias ON categorias.id_categoria = produtos.id_categoria WHERE produtos.nome LIKE ? OR categorias.nome LIKE ?";
-
-    $stmt = $conn->prepare($sql);
-    $termo = "%" . $pesquisa . "%";
-    $stmt->bind_param("ss", $termo, $termo);
-    $stmt->execute();
-    $resultado = $stmt->get_result();
-}
+$stmt = $conn->prepare($sql);
+$stmt->bind_param(
+    "sssssd",
+    $termo,
+    $termo,
+    $termo,
+    $categoria,
+    $categoria,
+    $preco
+);
+$stmt->execute();
+$resultado = $stmt->get_result();
 ?>
 
 <!DOCTYPE html>
@@ -32,35 +37,82 @@ if ($pesquisa !== '') {
     <?php include "./view/header.php" ?>
 
     <div class="body">
-        <div class="filtro">
+        <form class="filtro" id="formFiltro" method="GET" action="produtospesquisa.php">
+
+            <input type="hidden" name="pesquisa"
+                value="<?= htmlspecialchars($pesquisa) ?>">
+
+            <input type="hidden" name="categoria" id="categoria"
+                value="<?= htmlspecialchars($categoria) ?>">
+
             <h2>CATEGORIAS</h2>
-            <p class="selected">Todos</p>
-            <p>Colecionáveis</p>
-            <p>Vestuário</p>
-            <p>Acessórios</p>
-            <p>Decoração</p>
-            <p>Games</p>
+
+            <button type="button"
+                class="<?= $categoria == '' ? 'selected' : '' ?>"
+                onclick="filtrarCategoria('')">
+                Todos
+            </button>
+
+            <button type="button"
+                class="<?= $categoria == 'Colecionáveis' ? 'selected' : '' ?>"
+                onclick="filtrarCategoria('Colecionáveis')">
+                Colecionáveis
+            </button>
+
+            <button type="button"
+                class="<?= $categoria == 'Mangás' ? 'selected' : '' ?>"
+                onclick="filtrarCategoria('Mangás')">
+                Mangás
+            </button>
+
+            <button type="button"
+                class="<?= $categoria == 'Funko Pop' ? 'selected' : '' ?>"
+                onclick="filtrarCategoria('Funko Pop')">
+                Funko Pop
+            </button>
+
+            <button type="button"
+                class="<?= $categoria == 'Vestuário' ? 'selected' : '' ?>"
+                onclick="filtrarCategoria('Vestuário')">
+                Vestuário
+            </button>
+
+            <button type="button"
+                class="<?= $categoria == 'Acessórios' ? 'selected' : '' ?>"
+                onclick="filtrarCategoria('Acessórios')">
+                Acessórios
+            </button>
+
+            <button type="button"
+                class="<?= $categoria == 'Decoração' ? 'selected' : '' ?>"
+                onclick="filtrarCategoria('Decoração')">
+                Decoração
+            </button>
+
+            <button type="button"
+                class="<?= $categoria == 'Games' ? 'selected' : '' ?>"
+                onclick="filtrarCategoria('Games')">
+                Games
+            </button>
 
             <div class="Fpreco">
                 <h2>Preço</h2>
 
                 <div class="range-container">
-                    <input
-                        type="range"
-                        name="preco"
-                        id="preco"
-                        min="0"
-                        max="500"
-                        step="5"
-                        value="0">
+                    <input type="range" name="preco" id="preco"
+                        min="0" max="500" step="5"
+                        value="<?= $preco ?>">
                 </div>
 
                 <div class="valores">
                     <span>R$ 0</span>
-                    <span>R$ 500</span>
+                    <span id="valorAtual">R$ <?= number_format($preco, 2, ',', '.') ?></span>
                 </div>
             </div>
-        </div>
+
+            <button type="submit" class="Fpreco2">Filtrar preço</button>
+
+        </form>
 
         <section>
             <div class="info-top">
@@ -121,18 +173,18 @@ if ($pesquisa !== '') {
                     </div>
 
                 <?php } ?>
-
-            </div>
-
-            <div class="numeracao">
-                <p class="selected">1</p>
-                <p>2</p>
-                <p>3</p>
-                <p>...</p>
             </div>
         </section>
     </div>
+
     <?php include "./view/footer.php" ?>
+
+    <script>
+        function filtrarCategoria(categoria) {
+            document.getElementById("categoria").value = categoria;
+            document.getElementById("formFiltro").submit();
+        }
+    </script>
 </body>
 
 </html>

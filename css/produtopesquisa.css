@@ -30,19 +30,21 @@ body {
         color: #F3F39C;
     }
 
-    p {
+    button {
         color: white;
         font-size: 20px;
         padding: 8px;
         font-weight: 500;
         cursor: pointer;
-
+        background: transparent;
+        border: none;
+        text-align: left;
     }
 
     .selected {
         font-weight: 900;
         background-color: #AC91CD;
-        width: 150px;
+        width: 200px;
         border-radius: 15px;
     }
 
@@ -236,6 +238,12 @@ section {
     }
 }
 
-.sem-resultados{
+.sem-resultados {
     color: white;
+}
+
+.Fpreco2 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    width: 100%;
 }
