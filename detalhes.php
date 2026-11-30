@@ -1,3 +1,13 @@
+<?php include "./data/conexao.php";
+$id = $_GET['id'];
+$sql = "select itens_pedido.*, pedidos.status, pedidos.data_pedido, 
+pedidos.preco_total, produtos.* from pedidos INNER JOIN itens_pedido 
+ON pedidos.id_pedido = itens_pedido.id_pedido inner join produtos 
+on produtos.id_produto = itens_pedido.id_pedido where pedidos.id_pedido = $id";
+$resultado = $conn->query($sql);
+$infos = $resultado->fetch_assoc(); 
+?>
+
 <!DOCTYPE html>
 <html lang="pt-br">
 
@@ -22,15 +32,15 @@
         <div class="pedido">
             <div class="info">
                 <div>
-                    <h3>Pedido #017</h3>
-                    <span>Entrega</span>
+                    <h3>Pedido #<?= htmlspecialchars($infos['id_pedido']) ?></h3>
+                    <span><?= htmlspecialchars($infos['status']) ?></span>
                 </div>
-                <p> <img src="imagens/data.png" alt=""> Realizado em: 10/11/2026 - 14:22</p>
+                <p> <img src="imagens/data.png" alt=""> Realizado em: <?= htmlspecialchars($infos['data_pedido']) ?></p>
             </div>
 
             <div class="pago">
                 <p>Total pago</p>
-                <span>R$93,00</span>
+                <span>R$<?= htmlspecialchars($infos['preco_total']) ?></span>
             </div>
         </div>
 

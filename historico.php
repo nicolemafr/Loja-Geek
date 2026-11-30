@@ -1,3 +1,8 @@
+<?php include "./data/conexao.php";
+$sql = "select pedidos.*, itens_pedido.id_produto from pedidos INNER JOIN itens_pedido ON pedidos.id_pedido = itens_pedido.id_pedido";
+$resultado = $conn->query($sql);
+?>
+
 <!DOCTYPE html>
 <html lang="pt-br">
 
@@ -18,84 +23,24 @@
         <p>Acompanhe todos os seus pedidos realizados na MIKROSKOSMOS.</p>
 
         <div class="pedidos">
-            <div class="pedido">
-                <div class="info">
-                    <h2>Pedido #017</h2>
-                    <p> <img src="imagens/data.png" alt=""> 10/11/2026 - 14:22</p>
-                    <p> <img src="imagens/pixB.png" alt=""> Pagamento via Pix</p>
-                </div>
-                <div>
-                    <p class="preco">R$93,00</p>
-                    <p class="status">Entregue</p>
-                </div>
+            <?php for ($i = 0; $i < $resultado->num_rows; $i++) {
+                $produto = $resultado->fetch_assoc();
+            ?>
+                <div class="pedido">
+                    <div class="info">
+                        <h2>Pedido #<?= htmlspecialchars($produto['id_pedido']) ?></h2>
+                        <p> <img src="imagens/data.png" alt=""> <?= htmlspecialchars($produto['data_pedido']) ?></p>
+                        <p> <img src="imagens/pixB.png" alt=""> Pagamento via Pix</p>
+                    </div>
+                    <div>
+                        <p class="preco">R$<?= htmlspecialchars($produto['preco_total']) ?></p>
+                        <p class="status"><?= htmlspecialchars($produto['status']) ?></p>
+                    </div>
 
-                <p class="detalhes"> <img src="imagens/eye.png" alt=""> Ver detalhes</p>
-            </div>
-            <div class="pedido">
-                <div class="info">
-                    <h2>Pedido #017</h2>
-                    <p> <img src="imagens/data.png" alt=""> 10/11/2026 - 14:22</p>
-                    <p> <img src="imagens/pixB.png" alt=""> Pagamento via Pix</p>
+                    <a href="detalhes.php?id=<?= $produto['id_produto'] ?>" class="detalhes"> <img src="imagens/eye.png" alt=""> Ver detalhes</a>
                 </div>
-                <div>
-                    <p class="preco">R$93,00</p>
-                    <p class="status">Entregue</p>
-                </div>
+            <?php } ?>
 
-                <p class="detalhes"> <img src="imagens/eye.png" alt=""> Ver detalhes</p>
-            </div>
-            <div class="pedido">
-                <div class="info">
-                    <h2>Pedido #017</h2>
-                    <p> <img src="imagens/data.png" alt=""> 10/11/2026 - 14:22</p>
-                    <p> <img src="imagens/pixB.png" alt=""> Pagamento via Pix</p>
-                </div>
-                <div>
-                    <p class="preco">R$93,00</p>
-                    <p class="status">Entregue</p>
-                </div>
-
-                <p class="detalhes"> <img src="imagens/eye.png" alt=""> Ver detalhes</p>
-            </div>
-            <div class="pedido">
-                <div class="info">
-                    <h2>Pedido #017</h2>
-                    <p> <img src="imagens/data.png" alt=""> 10/11/2026 - 14:22</p>
-                    <p> <img src="imagens/pixB.png" alt=""> Pagamento via Pix</p>
-                </div>
-                <div>
-                    <p class="preco">R$93,00</p>
-                    <p class="status">Entregue</p>
-                </div>
-
-                <p class="detalhes"> <img src="imagens/eye.png" alt=""> Ver detalhes</p>
-            </div>
-            <div class="pedido">
-                <div class="info">
-                    <h2>Pedido #017</h2>
-                    <p> <img src="imagens/data.png" alt=""> 10/11/2026 - 14:22</p>
-                    <p> <img src="imagens/pixB.png" alt=""> Pagamento via Pix</p>
-                </div>
-                <div>
-                    <p class="preco">R$93,00</p>
-                    <p class="status">Entregue</p>
-                </div>
-
-                <p class="detalhes"> <img src="imagens/eye.png" alt=""> Ver detalhes</p>
-            </div>
-            <div class="pedido">
-                <div class="info">
-                    <h2>Pedido #017</h2>
-                    <p> <img src="imagens/data.png" alt=""> 10/11/2026 - 14:22</p>
-                    <p> <img src="imagens/pixB.png" alt=""> Pagamento via Pix</p>
-                </div>
-                <div>
-                    <p class="preco">R$93,00</p>
-                    <p class="status">Entregue</p>
-                </div>
-
-                <p class="detalhes"> <img src="imagens/eye.png" alt=""> Ver detalhes</p>
-            </div>
         </div>
     </div>
 
