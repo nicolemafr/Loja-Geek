@@ -7,20 +7,15 @@ if (quantidade) {
     let valor = Number(quantidade.textContent);
 
     btnAumentar.addEventListener("click", () => {
-
         if (valor < estoque) {
             valor++
             quantidade.textContent = valor;
         }
-
     })
 
     btnDiminuir.addEventListener("click", () => {
-
-
         if (valor > 1) {
             valor--;
-
             quantidade.textContent = valor;
         }
     })
@@ -30,17 +25,14 @@ if (quantidade) {
 
     btnAdicionarCarrinho.addEventListener("click", () => {
         const idProduto = btnAdicionarCarrinho.dataset.id;
-
         btnAdicionarCarrinho.href = "adicionar-carrinho.php?id=" + idProduto + "&quantidade=" + valor;
     });
 
 }
 
-
 const quantidades = document.querySelectorAll(".quantidadeProduto");
 
 quantidades.forEach((quantidade) => {
-
     const btnDiminuir = quantidade.parentElement.querySelector(".btnDiminuir");
     const btnAumentar = quantidade.parentElement.querySelector(".btnAumentar");
 
@@ -50,31 +42,25 @@ quantidades.forEach((quantidade) => {
     const total = item.querySelector(".total");
 
     btnAumentar.addEventListener("click", () => {
-
         let valor = Number(quantidade.textContent);
 
         if (valor < estoque) {
             valor++;
             quantidade.textContent = valor;
-
             total.textContent = "R$ " + (preco * valor).toFixed(2).replace(".", ",");
-
             atualizarResumo();
         }
 
     });
 
     btnDiminuir.addEventListener("click", () => {
-
         let valor = Number(quantidade.textContent);
 
         if (valor > 1) {
             valor--;
             quantidade.textContent = valor;
-
             total.textContent = "R$ " + (preco * valor).toFixed(2).replace(".", ",");
-
-             atualizarResumo();
+            atualizarResumo();
         }
 
 
@@ -87,7 +73,6 @@ function atualizarResumo() {
     let subtotal = 0;
 
     quantidades.forEach((quantidade) => {
-
         const item = quantidade.closest(".item");
         const preco = Number(item.querySelector(".preco").dataset.preco);
 
@@ -96,7 +81,7 @@ function atualizarResumo() {
     });
 
     const entrega = Number(document.getElementById("valorEntrega").dataset.entrega);
- 
+
     document.getElementById("subtotal").textContent =
         "R$ " + subtotal.toFixed(2).replace(".", ",");
 

@@ -3,22 +3,17 @@ session_start();
 require "./data/conexao.php";
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['remover_produto'])) {
-
     $id = intval($_POST['id_produto']);
-
     $carrinho = $_SESSION['carrinho'] ?? [];
-
     unset($_SESSION['carrinho'][$id]);
-
     header("Location: carrinho.php");
     exit;
 }
 
 $carrinho = $_SESSION['carrinho'] ?? [];
-
 $produtosCarrinho = [];
 
-foreach ($carrinho as $idProduto) {
+foreach ($carrinho as $idProduto => $quantidade) {
     $sql = "SELECT
         produtos.id_produto,
         produtos.nome,
@@ -34,7 +29,6 @@ foreach ($carrinho as $idProduto) {
     $stmt = $conn->prepare($sql);
     $stmt->bind_param("i", $idProduto);
     $stmt->execute();
-
     $resultado = $stmt->get_result();
 
     if ($resultado && $resultado->num_rows > 0) {
@@ -52,7 +46,6 @@ foreach ($produtosCarrinho as $produto) {
 $entrega = count($produtosCarrinho) > 0 ? 15.90 : 0;
 $total = $subtotal + $entrega;
 ?>
-
 
 <!DOCTYPE html>
 <html lang="pt-br">
