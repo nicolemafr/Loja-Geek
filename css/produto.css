@@ -205,12 +205,10 @@
         }
 
         .btn2 {
+            background: transparent;
             display: flex;
-            justify-content: center;
-
             gap: 12px;
             margin: 0;
-
             width: 550px;
             background-image: url(/imagens/botao-editar.png);
             height: 70px;
@@ -221,9 +219,12 @@
             color: white;
             font-weight: bold;
             font-size: 18px;
+            border: none;
+            align-items: center;
+            justify-content: center;
 
             p {
-                margin-top: 12px;
+                margin-top: -15px;
             }
         }
     }

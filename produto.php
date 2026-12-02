@@ -108,7 +108,7 @@ $produtoSelecionado = $resultado->fetch_object();
                     <button type="submit" name="adicionar_produto"
                         class="btn2"
                         <?= $produtoSelecionado->quantidadeEstoque <= 0 ? 'disabled' : '' ?>>
-                        ADICIONAR AO CARRINHO
+                        <p>ADICIONAR AO CARRINHO</p>
                     </button>
 
                 </form>
