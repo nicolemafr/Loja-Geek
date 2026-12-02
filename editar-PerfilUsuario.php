@@ -2,13 +2,15 @@
 require "./data/conexao.php";
 session_start();
 $mensagem_erro = "";
+$avatarAtual = $_SESSION["usuario_avatar"] ?? "./imagens/avatar11.png";
+
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $id = $_SESSION["usuario_id"];
     $nome = trim($_POST['nome']);
     $email = trim($_POST['email']);
     $senha = trim($_POST['senha']);
-    $avatar = $_POST['avatar'] ?? 'avatar11.png';
+    $avatar = $_POST['avatar'] ?? './imagens/avatar11.png';
 
     if ($nome == '' || $email == '' || $senha == '') {
         $mensagem_erro = 'Preencha todos os campos';
@@ -53,7 +55,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <div class="formulario-editar">
             <div class="foto-form">
                 <img src="./imagens/Fundo-Perfil1.png" alt="">
-                <img class="avatarzinho" src="./imagens/avatar11.png" alt="">
+                <img class="avatarzinho" src="<?= htmlspecialchars($avatarAtual) ?>" alt="">
                 <a class="lixeira" href="logout.php"><img src="./imagens/Lixeira-perfil.png" alt=""></a>
             </div>
 
@@ -120,10 +122,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <button type="button" class="btn-alterar ativo" id="btn1">1</button>
                 <button type="button" class="btn-alterar" id="btn2">2</button>
             </div>
-
-            <a class="btn-alterar" href="">
-                <p>ALTERAR</p>
-            </a>
 
 
         </div>
