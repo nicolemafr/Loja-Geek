@@ -28,7 +28,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['excluir_usuario'])) {
 </head>
 
 <body>
-    <?php include "./view-adim/header.php" ?>
+    <?php include "./view-adim/header-admin.php" ?>
 
     <div class="body">
         <div class="nav">

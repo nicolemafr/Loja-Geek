@@ -143,7 +143,7 @@ $subcategorias = $conn->query("SELECT * FROM subcategorias ORDER BY nome");
 </head>
 
 <body>
-    <?php include "./view-adim/header.php" ?>
+    <?php include "./view-adim/header-admin.php" ?>
 
     <div class="body">
         <div class="nav">

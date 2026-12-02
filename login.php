@@ -1,6 +1,7 @@
 <?php
 session_start();
 require "./data/conexao.php";
+
 $mensagem_erro = "";
 $classe_erro = "";
 
@@ -9,25 +10,33 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $nome = trim($_POST["nome"]);
     $senha = trim($_POST["senha"]);
 
-    $sql = "SELECT * FROM usuarios where email = ? and senha = ? and nome = ?";
+    $sql = "SELECT * FROM usuarios WHERE email = ? AND senha = ? AND nome = ?";
 
     $stmt = $conn->prepare($sql);
     $stmt->bind_param("sss", $email, $senha, $nome);
     $stmt->execute();
+
     $resultado = $stmt->get_result();
     $usuario = $resultado->fetch_object();
 
     if ($usuario) {
         $_SESSION["usuario_id"] = $usuario->id_usuario;
         $_SESSION["usuario_nome"] = $usuario->nome;
-        header("Location: home.php");
-        exit;
+        $_SESSION["usuario_adm"] = (int) $usuario->adm;
+
+        if ($_SESSION["usuario_adm"] === 1) {
+            header("Location: painel-admin.php");
+            exit;
+        } else {
+            header("Location: home.php");
+            exit;
+        }
+
     } else {
-        $mensagem_erro = "Credenciais invalidas";
+        $mensagem_erro = "Credenciais inválidas";
         $classe_erro = "erro";
     }
 }
-
 ?>
 
 <!DOCTYPE html>

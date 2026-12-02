@@ -1,5 +1,11 @@
 <?php
 require "./data/conexao.php";
+session_start();
+
+if (!isset($_SESSION["usuario_adm"]) || $_SESSION["usuario_adm"] !== 1) {
+    header("Location: home.php");
+    exit;
+}
 $sql = "SELECT produtos.*, categorias.nome AS categoria, NOT EXISTS (SELECT 1 FROM itens_pedido WHERE itens_pedido.id_produto = produtos.id_produto) AS pode_excluir FROM produtos INNER JOIN categorias ON categorias.id_categoria = produtos.id_categoria";
 
 $sql2 = "Select categorias.nome from produtos inner 
@@ -38,7 +44,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['excluir_produto'])) {
 </head>
 
 <body>
-    <?php include "./view-adim/header.php" ?>
+    <?php include "./view-adim/header-admin.php" ?>
 
     <div class="body">
         <div class="nav">

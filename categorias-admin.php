@@ -16,7 +16,7 @@ $resultado = $conn->query($sql);
 </head>
 
 <body>
-    <?php include "./view-adim/header.php" ?>
+    <?php include "./view-adim/header-admin.php" ?>
 
     <div class="body">
         <div class="nav">
