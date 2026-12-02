@@ -51,13 +51,20 @@ body {
                 align-items: center;
                 gap: 15px;
 
-                span {
-                    font-weight: 600;
-                    color: #90CB77;
+                .PP {
+                    color: #f74f4f;
+                    padding: 5px 15px;
+                    border-radius: 10px;
+                }
+
+                .PA {
+                    color: #B3C992;
+                    padding: 5px 15px;
+                    border-radius: 10px;
                 }
             }
 
-            p{
+            p {
                 display: flex;
                 align-items: center;
                 gap: 15px;
@@ -89,6 +96,7 @@ body {
         }
 
         .produto {
+            margin: 25px 0px;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -156,15 +164,22 @@ body {
                 display: flex;
                 align-items: center;
                 gap: 5px;
-                margin-left: -15px;
+                margin-left: 0px;
 
-                img{
+                img {
                     width: 35px;
                 }
             }
         }
 
-        p {
+        .PP {
+            color: #f74f4f;
+            border: 2px #f74f4f solid;
+            padding: 5px 15px;
+            border-radius: 10px;
+        }
+
+        .PA {
             color: #B3C992;
             border: 2px #B3C992 solid;
             padding: 5px 15px;

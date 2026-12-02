@@ -1,6 +1,21 @@
-<?php include "./data/conexao.php";
-$sql = "select pedidos.*, itens_pedido.id_produto from pedidos INNER JOIN itens_pedido ON pedidos.id_pedido = itens_pedido.id_pedido";
-$resultado = $conn->query($sql);
+<?php
+session_start();
+require "./data/conexao.php";
+
+$idUsuario = $_SESSION['usuario_id'] ?? 0;
+
+if (!$idUsuario) {
+    header("Location: login.php");
+    exit;
+}
+
+$sql = "SELECT * FROM pedidos WHERE id_usuario = ? ORDER BY data_pedido ASC";
+
+$stmt = $conn->prepare($sql);
+$stmt->bind_param("i", $idUsuario);
+$stmt->execute();
+
+$resultado = $stmt->get_result();
 ?>
 
 <!DOCTYPE html>
@@ -23,22 +38,40 @@ $resultado = $conn->query($sql);
         <p>Acompanhe todos os seus pedidos realizados na MIKROSKOSMOS.</p>
 
         <div class="pedidos">
-            <?php for ($i = 0; $i < $resultado->num_rows; $i++) {
-                $produto = $resultado->fetch_assoc();
-            ?>
+            <?php while ($pedido = $resultado->fetch_assoc()) { ?>
+
                 <div class="pedido">
                     <div class="info">
-                        <h2>Pedido #<?= htmlspecialchars($produto['id_pedido']) ?></h2>
-                        <p> <img src="imagens/data.png" alt=""> <?= htmlspecialchars($produto['data_pedido']) ?></p>
-                        <p> <img src="imagens/pixB.png" alt=""> Pagamento via Pix</p>
-                    </div>
-                    <div>
-                        <p class="preco">R$<?= htmlspecialchars($produto['preco_total']) ?></p>
-                        <p class="status"><?= htmlspecialchars($produto['status']) ?></p>
+                        <h2>Pedido #<?= htmlspecialchars($pedido['id_pedido']) ?></h2>
+
+                        <p>
+                            <img src="imagens/data.png" alt="">
+                            <?= date('d/m/Y', strtotime($pedido['data_pedido'])) ?>
+                        </p>
+
+                        <p>
+                            <img src="imagens/pixB.png" alt="">
+                            Pagamento via Pix
+                        </p>
                     </div>
 
-                    <a href="detalhes.php?id=<?= $produto['id_produto'] ?>" class="detalhes"> <img src="imagens/eye.png" alt=""> Ver detalhes</a>
+                    <div>
+                        <p class="preco">
+                            R$ <?= number_format($pedido['preco_total'], 2, ',', '.') ?>
+                        </p>
+
+                        <?php if ($pedido['status'] === 'pendente') { ?>
+                            <p class="PP"><?= htmlspecialchars($pedido['status']) ?></p>
+                        <?php } else { ?>
+                            <p class="PA"><?= htmlspecialchars($pedido['status']) ?></p>
+                        <?php } ?>
+                    </div>
+
+                    <a href="detalhes.php?id=<?= $pedido['id_pedido'] ?>" class="detalhes">
+                        <img src="imagens/eye.png" alt="">Ver detalhes
+                    </a>
                 </div>
+
             <?php } ?>
 
         </div>
