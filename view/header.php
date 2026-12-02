@@ -38,8 +38,8 @@ $paginaAtual = basename($_SERVER['PHP_SELF']);
             <img class="carrinho" src="./imagens/carrinho.png" alt="">
         </a>
         <button id="btnPerfil">
-            <img class="perfil-user" src="./imagens/Fundo-Perfil1.png" alt="">
-            <img class="avatar-header" src="./imagens/avatar11.png" alt="">
+            <img class="perfil-user" src="../imagens/Fundo-Perfil1.png" alt="">
+            <img class="avatar-header" src="../imagens/avatar11.png" alt="">
         </button>
 
         <div id="modalPerfil" class="modal-perfil">
@@ -49,8 +49,8 @@ $paginaAtual = basename($_SERVER['PHP_SELF']);
                     <p><?= htmlspecialchars($nome) ?></p>
                 </div>
                 <div class="fotoUser-modal">
-                    <img class="fundo-modal" src="./imagens/Fundo-Perfil1.png" alt="">
-                    <img class="avatar-modal" src="./imagens/avatar11.png" alt="">
+                    <img class="fundo-modal" src="../imagens/Fundo-Perfil1.png" alt="">
+                    <img class="avatar-modal" src="../imagens/avatar11.png" alt="">
                 </div>
             </div>
 

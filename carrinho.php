@@ -44,6 +44,7 @@ foreach ($carrinho as $idProduto) {
     }
 }
 
+
 $subtotal = 0;
 foreach ($produtosCarrinho as $produto) {
     $subtotal += $produto->preco * $produto->quantidadeCarrinho;

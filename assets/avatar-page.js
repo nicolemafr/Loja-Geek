@@ -20,3 +20,15 @@ btn2.addEventListener("click", () => {
     btn2.classList.add("ativo");
     btn1.classList.remove("ativo");
 });
+
+const avatares = document.querySelectorAll(".avatar");
+const avatarzinho = document.querySelector(".avatarzinho");
+const avatarSelecionado = document.getElementById(".avatarSelecionado");
+
+avatares.forEach(avatar =>{
+    avatar.addEventListener("click" , function(){
+        avatarzinho.src = this.src;
+
+        avatarSelecionado.value =  this.src.split("/").pop();
+    })
+});
