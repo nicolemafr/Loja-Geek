@@ -18,12 +18,8 @@ $carrinho = $_SESSION['carrinho'] ?? [];
 
 $produtosCarrinho = [];
 
-<<<<<<< HEAD
-foreach ($carrinho as $idProduto => $quantidade) {
 
-=======
-foreach ($carrinho as $idProduto) {
->>>>>>> 68ff03344011c2b43bd9d4a7545970f3e089b125
+foreach ($carrinho as $idProduto => $quantidade) {
     $sql = "SELECT
         produtos.id_produto,
         produtos.nome,
@@ -48,6 +44,7 @@ foreach ($carrinho as $idProduto) {
         $produtosCarrinho[] = $produto;
     }
 }
+
 
 $subtotal = 0;
 foreach ($produtosCarrinho as $produto) {

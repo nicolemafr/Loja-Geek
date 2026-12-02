@@ -57,7 +57,7 @@
                         <p>15 PRODUTOS</p>
                         <h3>MANGÁS</h3>
                     </div>
-                    <a href="/"><img class="btn-seta" src="./imagens/botao-seta.png" alt=""></a>
+                    <a href="produtospesquisa.php?categoria=Mangás"><img class="btn-seta" src="./imagens/botao-seta.png" alt=""></a>
                 </div>
             </div>
             <div class="card">
@@ -71,7 +71,7 @@
                         <p>15 PRODUTOS</p>
                         <h3>VESTUÁRIO</h3>
                     </div>
-                    <a href=""><img class="btn-seta" src="./imagens/botao-seta.png" alt=""></a>
+                    <a href="produtospesquisa.php?categoria=Vestuário"><img class="btn-seta" src="./imagens/botao-seta.png" alt=""></a>
                 </div>
             </div>
             <div class="card">
@@ -85,7 +85,7 @@
                         <p>15 PRODUTOS</p>
                         <h3>DECORAÇÃO</h3>
                     </div>
-                    <a href=""><img class="btn-seta" src="./imagens/botao-seta.png" alt=""></a>
+                    <a href="produtospesquisa.php?categoria=Decoração"><img class="btn-seta" src="./imagens/botao-seta.png" alt=""></a>
                 </div>
             </div>
             <div class="card">
@@ -99,7 +99,7 @@
                         <p>15 PRODUTOS</p>
                         <h3>FUNKO POP</h3>
                     </div>
-                    <a href=""><img class="btn-seta" src="./imagens/botao-seta.png" alt=""></a>
+                    <a href="produtospesquisa.php?categoria=Funko Pop"><img class="btn-seta" src="./imagens/botao-seta.png" alt=""></a>
                 </div>
             </div>
             <div class="card">
@@ -113,7 +113,7 @@
                         <p>15 PRODUTOS</p>
                         <h3>ACESSÓRIOS</h3>
                     </div>
-                    <a href=""><img class="btn-seta" src="./imagens/botao-seta.png" alt=""></a>
+                    <a href="produtospesquisa.php?categoria=Acessórios"><img class="btn-seta" src="./imagens/botao-seta.png" alt=""></a>
                 </div>
             </div>
             <div class="card">
@@ -127,7 +127,7 @@
                         <p>15 PRODUTOS</p>
                         <h3>CARTAS</h3>
                     </div>
-                    <a href=""><img class="btn-seta" src="./imagens/botao-seta.png" alt=""></a>
+                    <a href="produtospesquisa.php?categoria=Cartas"><img class="btn-seta" src="./imagens/botao-seta.png" alt=""></a>
                 </div>
             </div>
             <div class="card">
@@ -141,7 +141,7 @@
                         <p>15 PRODUTOS</p>
                         <h3>COMICS</h3>
                     </div>
-                    <a href=""><img class="btn-seta" src="./imagens/botao-seta.png" alt=""></a>
+                    <a href="produtospesquisa.php?categoria=Comics"><img class="btn-seta" src="./imagens/botao-seta.png" alt=""></a>
                 </div>
             </div>
             <div class="card">
@@ -155,7 +155,7 @@
                         <p>15 PRODUTOS</p>
                         <h3>UTENSÍLIOS</h3>
                     </div>
-                    <a href=""><img class="btn-seta" src="./imagens/botao-seta.png" alt=""></a>
+                    <a href="produtospesquisa.php?categoria=Utensílios"><img class="btn-seta" src="./imagens/botao-seta.png" alt=""></a>
                 </div>
             </div>
         </div>
@@ -191,25 +191,25 @@
 
         <div class="caixas-carrossel">
             <div class="caixa">
-                <video src="./videos/unboxing-sakura.mp4" autoplay loop></video>
+                <video src="./videos/unboxing-sakura.mp4" autoplay loop muted></video>
             </div>
             <div class="caixa">
-                <video src="./videos/unboxing-naruto.mp4" autoplay loop></video>
+                <video src="./videos/unboxing-naruto.mp4" autoplay loop muted></video>
             </div>
             <div class="caixa">
-                <video src="./videos/unboxing-mascara.mp4" autoplay  loop></video>
+                <video src="./videos/unboxing-mascara.mp4" autoplay  loop muted></video>
             </div>
             <div class="caixa">
-                <video src="./videos/unboxing-harryPotter.mp4" autoplay loop></video>
+                <video src="./videos/unboxing-harryPotter.mp4" autoplay loop muted></video>
             </div>
             <div class="caixa">
-                <video src="./videos/unboxing-colar.mp4" autoplay loop></video>
+                <video src="./videos/unboxing-colar.mp4" autoplay loop muted></video>
             </div>
             <div class="caixa">
-                <video src="./videos/unboxing-Pokemon.mp4" autoplay loop></video>
+                <video src="./videos/unboxing-Pokemon.mp4" autoplay loop muted></video>
             </div>
             <div class="caixa">
-                <video src="./videos/unboxing-homemAranha.mp4" autoplay loop></video>
+                <video src="./videos/unboxing-homemAranha.mp4" autoplay loop muted></video>
             </div>
         </div>
 
@@ -235,7 +235,7 @@
                 <h3>R$ 149,90</h3>
                 <h2>R$ 93,50</h2>
             </div>
-            <a class="btn-promo" href="">
+            <a class="btn-promo" href="produtospesquisa.php?categoria=Funko Pop">
                 <p>SAIBA MAIS</p>
             </a>
         </div>
@@ -249,7 +249,7 @@
                 <h3>R$ 82,57</h3>
                 <h2>R$ 54,30</h2>
             </div>
-            <a class="btn-promo" href="">
+            <a class="btn-promo" href="produtospesquisa.php?categoria=Decoração">
                 <p>SAIBA MAIS</p>
             </a>
         </div>
@@ -263,7 +263,7 @@
                 <h3>R$ 72,10</h3>
                 <h2>R$ 61,80</h2>
             </div>
-            <a class="btn-promo" href="">
+            <a class="btn-promo" href="produtospesquisa.php?categoria=Cartas">
                 <p>SAIBA MAIS</p>
             </a>
         </div>
@@ -277,7 +277,7 @@
                 <h3>R$ 86,70</h3>
                 <h2>R$ 67,30</h2>
             </div>
-            <a class="btn-promo" href="">
+            <a class="btn-promo" href="produtospesquisa.php?categoria=Utensílios">
                 <p>SAIBA MAIS</p>
             </a>
         </div>
@@ -291,7 +291,7 @@
                 <h3>R$ 149,90</h3>
                 <h2>R$ 93,50</h2>
             </div>
-            <a class="btn-promo" href="">
+            <a class="btn-promo" href="produtospesquisa.php?categoria=Vestuário">
                 <p>SAIBA MAIS</p>
             </a>
         </div>
@@ -305,7 +305,7 @@
                 <h3>R$ 54,90</h3>
                 <h2>R$ 32,99</h2>
             </div>
-            <a class="btn-promo" href="">
+            <a class="btn-promo" href="produtospesquisa.php?categoria=Cartas">
                 <p>SAIBA MAIS</p>
             </a>
         </div>
@@ -319,7 +319,7 @@
                 <h3>R$ 179,90</h3>
                 <h2>R$ 109,99</h2>
             </div>
-            <a class="btn-promo" href="">
+            <a class="btn-promo" href="produtospesquisa.php?categoria=Funko Pop">
                 <p>SAIBA MAIS</p>
             </a>
         </div>
@@ -333,7 +333,7 @@
                 <h3>R$ 129,90</h3>
                 <h2>R$ 83,50</h2>
             </div>
-            <a class="btn-promo" href="">
+            <a class="btn-promo" href="produtospesquisa.php?categoria=Utensílio">
                 <p>SAIBA MAIS</p>
             </a>
         </div>
@@ -347,7 +347,7 @@
                 <h3>R$ 219,90</h3>
                 <h2>R$ 169,99</h2>
             </div>
-            <a class="btn-promo" href="">
+            <a class="btn-promo" href="produtospesquisa.php?categoria=Funko Pop">
                 <p>SAIBA MAIS</p>
             </a>
         </div>
