@@ -1,0 +1,235 @@
+@import url(https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap);
+@import url(https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;300;400;500;600;800;900&display=swap);
+
+/* Define a largura (vertical) e altura (horizontal) bem fina */
+::-webkit-scrollbar {
+    width: 5px;
+    height: 8px;
+}
+
+/* Fundo transparente para ficar invisível ou discreto */
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* O puxador (thumb) fino */
+::-webkit-scrollbar-thumb {
+    background: #AC91CD;
+    border-radius: 10px;
+}
+
+/* Muda de cor ao passar o mouse */
+::-webkit-scrollbar-thumb:hover {
+    background: #AC91CD;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #181620;
+}
+
+.inicio {
+    position: relative;
+    padding: 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    text-align: center;
+
+    h1 {
+        color: #F3F39C;
+        font-family: 'Press Start 2P', display;
+        font-size: 45px;
+        width: 1000px;
+
+        span {
+            color: #AC91CD;
+        }
+    }
+
+    p {
+        font-family: 'Montserrat', sans-serif;
+        color: white;
+        font-size: 24px;
+        width: 780px;
+        text-align: center;
+    }
+
+    .SobreF1 {
+        width: 50%;
+        z-index: -1;
+        position: absolute;
+        left: 0px;
+        rotate: 0deg;
+        top: 0px;
+        width: 750px;
+    }
+}
+
+
+.cards {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 150px;
+    margin-bottom: 50px;
+
+    .c1 {
+        background: url(../imagens/SobreF1.png);
+
+        h2 {
+            margin-left: -80px;
+        }
+    }
+
+    .c2 {
+        background: url(../imagens/SobreF2.png);
+
+        h2 {
+            margin-left: -100px;
+        }
+    }
+
+    .c3 {
+        background: url(../imagens/SobreF3.png);
+
+        h2 {
+            margin-left: -40px;
+        }
+    }
+
+    .card {
+        background-size: cover;
+        background-position: center;
+        width: 375px;
+        height: 375px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        font-family: 'Montserrat', sans-serif;
+        color: #F3F39C;
+
+        p {
+            width: 275px;
+            font-size: 22px;
+        }
+    }
+}
+
+.possi {
+    margin-top: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 50px;
+    position: relative;
+
+    .text {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 25px;
+
+        h2 {
+            font-family: 'Montserrat', sans-serif;
+            color: #F3F39C;
+            font-size: 55px;
+            width: 500px;
+
+            span {
+                color: #AC91CD;
+                font-family: 'Press Start 2P', display;
+                font-size: 40px;
+            }
+        }
+
+        p {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 26px;
+            font-weight: 400;
+            color: white;
+            width: 500px;
+        }
+
+        a{
+            text-decoration: none;
+        }
+
+        button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+
+            img {
+                width: 25px;
+            }
+
+            border: none;
+            cursor: pointer;
+            position: relative;
+            width: 333px;
+            height: 50px;
+            margin: 0 auto;
+            margin-left: 5px;
+            z-index: 4;
+            background: transparent;
+            text-align: center;
+            font-family: 'Montserrat',
+            sans-serif;
+            font-weight: 900;
+            color: white;
+        }
+
+        .BotaoF {
+            background-image: url(../imagens/BotaoF.png);
+            position: absolute;
+            background-size: cover;
+            width: 338px;
+            height: 50px;
+            left: 50px;
+            bottom: 183px;
+            z-index: 2;
+        }
+    }
+
+    div {
+        display: flex;
+        width: 50%;
+
+        img {
+            width: 700px;
+        }
+
+        .grupo {
+            position: relative;
+            right: 0px;
+        }
+
+        .Dgrupo {
+            position: absolute;
+            bottom: 50px;
+        }
+    }
+
+
+
+    .SobreF2 {
+        width: 50%;
+        z-index: -2;
+        position: absolute;
+        right: 0px;
+        top: 0px;
+        rotate: 0deg;
+        width: 750px;
+    }
+}

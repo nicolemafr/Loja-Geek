@@ -1,0 +1,116 @@
+@import url(https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;300;400;500;600;800;900&display=swap);
+@import url(https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap);
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #181620;
+}
+
+.body {
+    margin-top: 75px;
+    padding: 25px;
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    h1 {
+        font-family: 'Press Start 2P', display;
+        color: #F3F39C;
+    }
+
+    .pedidos {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 25px;
+        margin-top: 15px;
+    }
+
+    .pedido {
+        border: 2px solid #584E64;
+        display: flex;
+        align-items: center;
+        gap: 50px;
+        padding: 20px;
+        width: 625px;
+        border-radius: 15px;
+
+        .info {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            width: 200px;
+            gap: 5px;
+
+            h2 {
+                font-size: 20px;
+                font-weight: 600;
+            }
+
+            p {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                font-size: 16px;
+            }
+        }
+
+        .line {
+            width: 2px;
+            height: 75px;
+            background-color: rgba(255, 255, 255, 0.5);
+        }
+
+        p {
+            font-size: 16px;
+        }
+
+        .preco {
+            font-weight: 900;
+            font-size: 22px;
+            width: 150px;
+        }
+
+        .status {
+            color: #90CB77;
+            font-weight: 500;
+        }
+
+        .detalhes {
+            padding: 10px 20px;
+            border: 2px solid #584E64;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            text-decoration: none;
+            color: white;
+            width: 245px;
+
+            img {
+                width: 35px;
+            }
+        }
+    }
+}
+
+.PP {
+    color: #f74f4f;
+}
+
+.PA {
+    color: #B3C992;
+}
+
+/*
+font-family: 'Montserrat', sans-serif;
+font-family: 'Press Start 2P', display;
+*/

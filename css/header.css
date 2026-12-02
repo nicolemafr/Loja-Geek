@@ -1,0 +1,277 @@
+/* Define a largura (vertical) e altura (horizontal) bem fina */
+::-webkit-scrollbar {
+    width: 5px;
+    height: 8px;
+}
+
+/* Fundo transparente para ficar invisível ou discreto */
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* O puxador (thumb) fino */
+::-webkit-scrollbar-thumb {
+    background: #AC91CD;
+    border-radius: 10px;
+}
+
+/* Muda de cor ao passar o mouse */
+::-webkit-scrollbar-thumb:hover {
+    background: #AC91CD;
+}
+
+
+* {
+    padding: 0;
+    margin: 0;
+}
+
+header {
+    display: flex;
+    top: 0;
+    position: fixed;
+    width: 100%;
+    z-index: 15;
+    justify-content: space-between;
+    align-items: center;
+    background-color: black;
+
+    nav {
+        display: flex;
+        gap: 90px;
+        align-items: center;
+
+        a {
+            font-family: "Press Start 2P", display;
+            position: relative;
+            display: flex;
+            font-size: 15px;
+            align-items: center;
+            height: 100%;
+            text-decoration: none;
+            color: white;
+
+            &.ativo {
+                position: relative;
+                height: 80px;
+                color: #F3F39C;
+
+                &::after {
+                    content: "";
+                    position: absolute;
+                    bottom: -2px;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    width: 150px;
+                    height: 8px;
+                    background-color: #B895D6;
+                    border-radius: 10px;
+                }
+            }
+        }
+    }
+
+    .logo-header {
+        margin-left: 15px;
+        width: 110px;
+    }
+
+    .meio-header {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 450px;
+        padding: 9px;
+        gap: 12px;
+
+        background-color: #1F1E2D;
+        border-radius: 8px;
+
+        input {
+            flex: 1;
+            border: none;
+            outline: none;
+            background-color: transparent;
+            color: white;
+
+            &::placeholder {
+                background-color: #1F1E2D;
+                font-family: "Pixelify Sans";
+                border: none;
+                font-size: 15px;
+                outline: none;
+            }
+        }
+
+        img {
+            width: 25px;
+            height: 25px;
+        }
+    }
+
+    .direita-header {
+        display: flex;
+        gap: 25px;
+        position: relative;
+        align-items: center;
+        margin-right: 15px;
+
+        button {
+            background-color: transparent;
+            border: none;
+            cursor: pointer;
+
+            .perfil-user {
+                width: 45px;
+                height: 45px;
+            }
+
+            .avatar-header {
+                position: absolute;
+                width: 25px;
+                height: 25px;
+                top: 8px;
+                right: 10px;
+            }
+        }
+
+        .carrinho {
+            width: 55px;
+            height: 45px;
+        }
+
+        .modal-perfil {
+            transform: translateY(-100%);
+            z-index: 5;
+            right: 2%;
+            top: -10px;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+
+            position: fixed;
+            z-index: 20;
+
+            width: 280px;
+            height: 300px;
+
+            border-radius: 25px;
+            background-color: #1F1E2D;
+            border: 1px solid #B895D6;
+            color: white;
+
+            a {
+                text-decoration: none;
+            }
+
+            .modal-cima {
+                padding: 14px;
+                display: flex;
+                justify-content: space-between;
+
+                border-bottom: #B895D6 1px solid;
+
+                .escrita-modal-cima {
+                    display: flex;
+                    flex-direction: column;
+                    margin-top: 14px;
+                    gap: 5px;
+
+                    h3 {
+                        width: 100%;
+                        font-size: 14px;
+                        font-family: "Press Start 2P";
+                    }
+
+                    p {
+                        font-family: "Montserrat";
+                        font-size: 15px;
+                    }
+                }
+
+                .fotoUser-modal {
+                    display: flex;
+                    position: relative;
+
+                    .fundo-modal {
+                        width: 80px;
+                        height: 80px;
+                    }
+
+                    .avatar-modal {
+                        position: absolute;
+                        width: 40px;
+                        height: 40px;
+                        top: 17px;
+                        right: 19px;
+                    }
+                }
+            }
+
+            .modal-meio {
+
+
+                .pedido {
+                    padding: 10px 0;
+                    border-top: #B895D6 1px solid;
+                    border-bottom: #B895D6 1px solid;
+                }
+
+
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                justify-content: center;
+
+                a {
+                    margin-left: 10px;
+                    text-decoration: none;
+                    color: white;
+                    font-family: "Montserrat";
+
+                    &:hover {
+                        color: white;
+                        text-decoration: underline;
+                    }
+                }
+            }
+
+            .modal-baixo {
+                display: flex;
+                align-items: center;
+
+                border-top: #B895D6 1px solid;
+                padding: 18px;
+
+                a {
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+
+                    color: #F3F39C;
+                    font-family: "Montserrat";
+                    font-size: 15px;
+                    font-weight: bold;
+
+                    img {
+                        width: 20px;
+                        height: 20px;
+                    }
+
+                    &:hover {
+                        text-decoration: underline;
+                    }
+                }
+            }
+
+            &.isOpen {
+                transition: ease-in 0.2s;
+                transform: translateY(0);
+                top: 90px;
+            }
+
+        }
+    }
+}

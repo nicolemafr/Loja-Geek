@@ -1,0 +1,228 @@
+.editar-container {
+    width: 1400px;
+    height: 100vh;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin: 0 auto;
+    margin-top: 5px;
+    background-color: transparent;
+}
+
+
+.formulario-editar {
+    width: 640px;
+    padding: 20px;
+    height: 530px;
+    background: linear-gradient(180deg, rgba(52, 48, 66, 1) 0%, rgba(18, 16, 24, 1) 50%);
+    border: 1px solid #AC91CD;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    .foto-form {
+        display: flex;
+        position: relative;
+        align-items: center;
+        height: 30%;
+        justify-content: center;
+
+        .avatarzinho {
+            position: absolute;
+            width: 75px;
+            height: 75px;
+        }
+
+        img {
+            width: 130px;
+        }
+
+        .lixeira {
+            position: absolute;
+            right: -10px;
+            top: -10px;
+            padding: 15px;
+            object-fit: contain;
+            width: 75px;
+            height: 75px;
+            background: transparent;
+        }
+    }
+
+    form {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+
+    }
+
+    label {
+        color: white;
+        font-family: "Montserrat";
+        font-weight: bold;
+        font-size: 20px;
+        margin-top: 5px;
+    }
+
+    input {
+        width: 100%;
+        padding: 20px;
+        border: #AC91CD 1px solid;
+        border-radius: 12px;
+        background-color: #282632;
+        color: white;
+    }
+
+    ::placeholder {
+        color: #AC91CD;
+        font-family: "Montserrat";
+    }
+
+    .btn-editar {
+        display: flex;
+        justify-content: center;
+        margin-top: 15px;
+        width: 600px;
+        
+        background-position: center;
+        background-image: url(/imagens/botao-editar.png);
+        background-size: cover;
+        height: 50px;
+        
+        button{
+            border: none;
+            background: transparent;
+            width: 600px;
+            cursor: pointer;
+
+            p{
+                font-family: "Montserrat";
+                color: white;
+                font-weight: bold;
+                font-size: 18px;
+                margin-top: -10px;
+            }
+        }
+    }
+
+    a {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        width: 100%;
+        background-image: url(/imagens/botao-editar.png);
+        height: 70px;
+
+        background-size: contain;
+        background-repeat: no-repeat;
+        font-family: "Montserrat";
+        text-decoration: none;
+        color: white;
+        font-weight: bold;
+        font-size: 20px;
+
+        p {
+            margin-top: 12px;
+        }
+    }
+}
+
+.avatar-editar {
+    width: 630px;
+    height: 530px;
+    padding: 20px;
+    border-radius: 12px;
+    border: #AC91CD 1px solid;
+    background: linear-gradient(180deg, rgba(52, 48, 66, 1) 0%, rgba(18, 16, 24, 1) 50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+
+
+
+    .fotos-perfil {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 30px 40px;
+        padding: 20px;
+
+        .avatar {
+            width: 75px;
+            height: 75px;
+        }
+    }
+
+    .btn-session {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+
+
+        .btn-alterar {
+            width: 50px;
+            height: 50px;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #AC91CD;
+            color: white;
+            border-radius: 12px;
+            font-size: 19px;
+            font-weight: 500;
+            font-family: "Montserrat";
+            background-color: transparent;
+        }
+    }
+
+    .btn-alterar.ativo {
+        background-color: #AC91CD;
+    }
+
+
+    a {
+        display: flex;
+        justify-content: center;
+
+        gap: 12px;
+        width: 100%;
+        background-image: url(/imagens/botao-editar.png);
+        height: 70px;
+
+        background-size: contain;
+        background-repeat: no-repeat;
+        font-family: "Montserrat";
+        text-decoration: none;
+        color: white;
+        font-weight: bold;
+        font-size: 20px;
+
+        p {
+            margin-top: 12px;
+        }
+    }
+
+}
+
+.btn-alterar {
+    width: 580px;
+    background: transparent;
+    border: none;
+    font-family: "Montserrat";
+    color: white;
+    font-weight: bold;
+    font-size: 20px;
+    margin-top: -10px;
+}
+
+#avatar1 {
+    display: none;
+}
+
+#avatar2 {
+    display: none;
+}
