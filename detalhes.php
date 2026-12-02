@@ -54,7 +54,11 @@ $infos = $itens[0];
             <div class="info">
                 <div>
                     <h3>Pedido #<?= htmlspecialchars($infos['id_pedido']) ?></h3>
-                    <span><?= htmlspecialchars($infos['status']) ?></span>
+                    <?php if ($infos['status'] === 'pendente') { ?>
+                        <span class="PP"><?= htmlspecialchars($infos['status']) ?></span>
+                    <?php } else { ?>
+                        <span class="PA"><?= htmlspecialchars($infos['status']) ?></span>
+                    <?php } ?>
                 </div>
                 <p> <img src="imagens/data.png" alt="">
                     Realizado em: <?= date('d/m/Y', strtotime($infos['data_pedido'])) ?></p>
@@ -95,7 +99,11 @@ $infos = $itens[0];
                 <p> <img src="imagens/pix.png" alt=""> via PIX</p>
             </div>
 
-            <p>Pagamento Aprovado</p>
+            <?php if ($item['status'] === 'pendente') { ?>
+                <p class="PP">Pagamento pendente</p>
+            <?php } else { ?>
+                <p class="PA">Pagamento aprovado</p>
+            <?php } ?>
         </div>
     </div>
 
