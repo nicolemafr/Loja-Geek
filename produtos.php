@@ -77,14 +77,6 @@ $resultado = $conn->query($sql);
 
     </div>
 
-    <div class="numeracao">
-        <p class="selected">1</p>
-        <p>2</p>
-        <p>3</p>
-        <p>4</p>
-        <p>5</p>
-        <p>...</p>
-    </div>
 
     <?php include "./view/footer.php" ?>
     <script src="./assets/carrinho.js"></script>

@@ -11,6 +11,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['remover_produto'])) {
 }
 
 $carrinho = $_SESSION['carrinho'] ?? [];
+
 $produtosCarrinho = [];
 
 foreach ($carrinho as $idProduto => $quantidade) {
@@ -45,6 +46,12 @@ foreach ($produtosCarrinho as $produto) {
 }
 $entrega = count($produtosCarrinho) > 0 ? 15.90 : 0;
 $total = $subtotal + $entrega;
+
+
+if (empty($carrinho)) {
+    header("Location: carrinho.php");
+    exit;
+}
 ?>
 
 <!DOCTYPE html>
@@ -156,9 +163,12 @@ $total = $subtotal + $entrega;
             <div class="Rbotao">
                 <img src="imagens/botao-editar.png" alt="">
 
-                <button type="button" <?= empty($produtosCarrinho) ? 'disabled' : '' ?>>
-                    FINALIZAR PEDIDO
-                </button>
+                <form method="POST" action="compra.php">
+                    <button type="submit" name="finalizar_pedido"
+                        <?= empty($produtosCarrinho) ? 'disabled' : '' ?>>
+                        FINALIZAR PEDIDO
+                    </button>
+                </form>
             </div>
         </div>
     </section>
