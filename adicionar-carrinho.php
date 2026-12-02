@@ -1,16 +1,34 @@
 <?php
 session_start();
+require "./data/conexao.php";
 
-if (!isset($_SESSION['carrinho'])) {
-    $_SESSION['carrinho'] = [];
-}
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['adicionar_produto'])) {
+    $idProduto = (int) $_POST['id_produto'];
+    $quantidade = (int) $_POST['quantidade'];
 
-if (isset($_GET['id']) && isset($_GET['quantidade'])) {
+    if ($idProduto > 0 && $quantidade > 0) {
+        $sql = "SELECT quantidade_estoque FROM produtos WHERE id_produto = ?";
+        $stmt = $conn->prepare($sql);
+        $stmt->bind_param("i", $idProduto);
+        $stmt->execute();
 
-    $idProduto = (int) $_GET['id'];
-    $quantidade = (int) $_GET['quantidade'];
+        $resultado = $stmt->get_result();
+        $produto = $resultado->fetch_assoc();
 
-    $_SESSION['carrinho'][$idProduto] = $quantidade;
+        if ($produto) {
+            if (!isset($_SESSION['carrinho'])) {
+                $_SESSION['carrinho'] = [];
+            }
+
+            $quantidadeAtual = $_SESSION['carrinho'][$idProduto] ?? 0;
+
+            if (($quantidadeAtual + $quantidade) <= $produto['quantidade_estoque']) {
+                $_SESSION['carrinho'][$idProduto] = $quantidadeAtual + $quantidade;
+            } else {
+                $_SESSION['mensagem_erro'] = "Quantidade maior que o estoque disponível!";
+            }
+        }
+    }
 }
 
 header("Location: carrinho.php");

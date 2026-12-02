@@ -49,7 +49,7 @@ $resultado = $conn->query($sql);
         <?php for ($i = 0; $i < $resultado->num_rows; $i++) {
             $produto = $resultado->fetch_assoc();
             $subcategoria = $resultado2->fetch_assoc();
-            ?>
+        ?>
 
             <div class="produto">
 
@@ -67,19 +67,28 @@ $resultado = $conn->query($sql);
                             <p>Sem estoque</p>
                         <?php } ?>
                 </a>
-                <button class="BtnCarrinho" data-id="<?= $produto['id_produto'] ?>">
-                    <img src="imagens/Carrinho 2.png" alt="Carrinho">
-                </button>
+                <form method="POST" action="adicionar-carrinho.php">
+
+                    <input type="hidden" name="id_produto"
+                        value="<?= $produto['id_produto'] ?>">
+
+                    <input type="hidden" name="quantidade" value="1">
+
+                    <button type="submit" name="adicionar_produto" class="BtnCarrinho">
+                        <img src="imagens/Carrinho 2.png" alt="Carrinho">
+                    </button>
+
+                </form>
 
             </div>
-        </div>
-    <?php } ?>
-
     </div>
+<?php } ?>
+
+</div>
 
 
-    <?php include "./view/footer.php" ?>
-    <script src="./assets/carrinho.js"></script>
+<?php include "./view/footer.php" ?>
+<script src="./assets/carrinho.js"></script>
 </body>
 
 </html>

@@ -59,19 +59,20 @@ $produtoSelecionado = $resultado->fetch_object();
         <div class="infoProduto">
 
             <div class="text-info">
-                <h1><<?= $produtoSelecionado->nome ?></h1>
-                <p class="categoriatext"><?= $produtoSelecionado->subcategoria ?></p>
-                <h2 class="h2"><?= $produtoSelecionado->descricao ?></h2>
-                <div class="promo-card">
-                    <p>EM PROMOÇÃO</p>
-                </div>
-                <h3><?= $produtoSelecionado->preco * 1.20 ?></h3>
-                <h2><?= $produtoSelecionado->preco ?></h2>
+                <h1>
+                    <<?= $produtoSelecionado->nome ?>< /h1>
+                        <p class="categoriatext"><?= $produtoSelecionado->subcategoria ?></p>
+                        <h2 class="h2"><?= $produtoSelecionado->descricao ?></h2>
+                        <div class="promo-card">
+                            <p>EM PROMOÇÃO</p>
+                        </div>
+                        <h3><?= $produtoSelecionado->preco * 1.20 ?></h3>
+                        <h2><?= $produtoSelecionado->preco ?></h2>
 
-                <div class="estoque">
-                    <h4>EM ESTOQUE: <span><?= $produtoSelecionado->quantidadeEstoque ?></span></h4>
+                        <div class="estoque">
+                            <h4>EM ESTOQUE: <span><?= $produtoSelecionado->quantidadeEstoque ?></span></h4>
 
-                </div>
+                        </div>
             </div>
             <div class="qtd-produto">
                 <div class="divisor-produto">
@@ -95,12 +96,24 @@ $produtoSelecionado = $resultado->fetch_object();
                 <a class="btn1" href="/compra.php">
                     <p>COMPRAR AGORA</p>
                 </a>
-                <a class="btn2" id="btnAdicionarCarrinho" href="/adicionar-carrinho.php" data-id="<?= $id ?>">
-                    <p>ADICIONAR AO CARRINHO</p>
-                </a>
+
+                <form method="POST" action="adicionar-carrinho.php" id="formAdicionar">
+
+                    <input type="hidden" name="id_produto"
+                        value="<?= $produtoSelecionado->id_produto ?>">
+
+                    <input type="hidden" name="quantidade"
+                        id="quantidadeInput" value="1">
+
+                    <button type="submit" name="adicionar_produto"
+                        class="btn2"
+                        <?= $produtoSelecionado->quantidadeEstoque <= 0 ? 'disabled' : '' ?>>
+                        ADICIONAR AO CARRINHO
+                    </button>
+
+                </form>
             </div>
         </div>
-
     </div>
 
 
@@ -313,6 +326,22 @@ $produtoSelecionado = $resultado->fetch_object();
 
     <?php include "./view/footer.php" ?>
 
+    <script>
+        const formAdicionar = document.getElementById("formAdicionar");
+
+        formAdicionar.addEventListener("submit", function(event) {
+
+            const quantidade = document.getElementById("quantidade").textContent.trim();
+
+            document.getElementById("quantidadeInput").value = quantidade;
+
+            if (Number(quantidade) <= 0) {
+                event.preventDefault();
+                alert("Produto sem estoque!");
+            }
+
+        });
+    </script>
 </body>
 <script src="./assets/btn-quantidade.js"></script>
 

@@ -46,12 +46,6 @@ foreach ($produtosCarrinho as $produto) {
 }
 $entrega = count($produtosCarrinho) > 0 ? 15.90 : 0;
 $total = $subtotal + $entrega;
-
-
-if (empty($carrinho)) {
-    header("Location: carrinho.php");
-    exit;
-}
 ?>
 
 <!DOCTYPE html>

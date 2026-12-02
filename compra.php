@@ -56,15 +56,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['finalizar_pedido'])) 
                     throw new Exception("Estoque insuficiente para um dos produtos.");
                 }
 
-                $preco = (float) $produto['preco'];
-                $valorSubtotal = $preco * $quantidade;
-                $subtotal += $valorSubtotal;
+                $precoUnitario = (float) $produto['preco'];
+                $subtotalItem = $precoUnitario * $quantidade;
+                $subtotal += $subtotalItem;
 
                 $itensPedido[] = [
                     'id_produto' => $idProduto,
                     'quantidade' => $quantidade,
-                    'preco' => $preco,
-                    'subtotal' => $valorSubtotal
+                    'preco_unitario' => $precoUnitario,
+                    'subtotal' => $subtotalItem
                 ];
             }
 
@@ -73,11 +73,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['finalizar_pedido'])) 
             $sql = "INSERT INTO pedidos (id_usuario, preco_total, data_pedido) VALUES (?, ?, NOW())";
 
             $stmt = $conn->prepare($sql);
-            $stmt->bind_param(
-                "id",
-                $idUsuario,
-                $total
-            );
+            $stmt->bind_param("id", $idUsuario, $total);
+            $stmt->execute();
+            $idPedido = $conn->insert_id;
 
             $stmt->execute();
             $idPedido = $conn->insert_id;
@@ -85,21 +83,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['finalizar_pedido'])) 
             $stmt2 = $conn->prepare($sql2);
 
             foreach ($itensPedido as $item) {
+
                 $idProduto = $item['id_produto'];
                 $quantidade = $item['quantidade'];
-                $preco = $item['preco'];
-                $valorSubtotal = $item['subtotal'];
+                $precoUnitario = $item['preco_unitario'];
+                $subtotalItem = $item['subtotal'];
 
                 $stmt2->bind_param(
                     "iiidd",
                     $idPedido,
                     $idProduto,
                     $quantidade,
-                    $preco,
-                    $valorSubtotal
+                    $precoUnitario,
+                    $subtotalItem
                 );
 
                 $stmt2->execute();
+
+                $sql3 = "UPDATE produtos SET quantidade_estoque = quantidade_estoque - ? WHERE id_produto = ?";
+
+                $stmt3 = $conn->prepare($sql3);
+                $stmt3->bind_param("ii", $quantidade, $idProduto);
+                $stmt3->execute();
             }
 
             $conn->commit();
