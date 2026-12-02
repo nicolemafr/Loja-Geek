@@ -2,6 +2,7 @@
 include "./data/conexao.php";
 session_start();
 $nome = $_SESSION["usuario_nome"] ?? "Usuário";
+$avatar = $_SESSION["usuario_avatar"] ?? "./imagens/avatar11.png";
 $paginaAtual = basename($_SERVER['PHP_SELF']);
 ?>
 
@@ -39,7 +40,7 @@ $paginaAtual = basename($_SERVER['PHP_SELF']);
         </a>
         <button id="btnPerfil">
             <img class="perfil-user" src="../imagens/Fundo-Perfil1.png" alt="">
-            <img class="avatar-header" src="../imagens/avatar11.png" alt="">
+            <img class="avatar-header" src="<?= htmlspecialchars($avatar) ?>" alt="">
         </button>
 
         <div id="modalPerfil" class="modal-perfil">
@@ -50,7 +51,7 @@ $paginaAtual = basename($_SERVER['PHP_SELF']);
                 </div>
                 <div class="fotoUser-modal">
                     <img class="fundo-modal" src="../imagens/Fundo-Perfil1.png" alt="">
-                    <img class="avatar-modal" src="../imagens/avatar11.png" alt="">
+                    <img class="avatar-modal" src="<?= htmlspecialchars($avatar) ?>" alt="">
                 </div>
             </div>
 

@@ -23,12 +23,12 @@ btn2.addEventListener("click", () => {
 
 const avatares = document.querySelectorAll(".avatar");
 const avatarzinho = document.querySelector(".avatarzinho");
-const avatarSelecionado = document.getElementById(".avatarSelecionado");
+const avatarSelecionado = document.getElementById("avatarSelecionado");
 
 avatares.forEach(avatar =>{
     avatar.addEventListener("click" , function(){
         avatarzinho.src = this.src;
 
-        avatarSelecionado.value =  this.src.split("/").pop();
+        avatarSelecionado.value = "./imagens/" + this.src.split("/").pop();
     })
 });

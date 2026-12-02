@@ -1,5 +1,5 @@
 <?php
-$host = "localhost";
+$host = "localhost:3306";
 $user = "root";
 $dbname = "loja_geek";
 $password = "root";

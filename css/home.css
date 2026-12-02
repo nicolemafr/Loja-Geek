@@ -401,13 +401,14 @@ body {
         left: 0;
         z-index: 20;
         pointer-events: none;
-
+        z-index: 2;
         .left-seta {
             position: absolute;
             left: 2%;
             top: 50%;
             transform: translateY(-50%);
             pointer-events: auto;
+        
         }
 
         .right-seta {
@@ -416,6 +417,7 @@ body {
             top: 50%;
             transform: translateY(-50%);
             pointer-events: auto;
+         
         }
     }
 
