@@ -16,22 +16,22 @@
     <section class="Fmain">
         <div class="explore">
             <h2>EXPLORE</h2>
-            <p>MANGÁS</p>
-            <p>VESTUÁRIOS</p>
-            <p>DECORAÇÃO</p>
-            <p>FUNKO POP</p>
-            <p>ACESSÓRIOS</p>
-            <p>GAMES</p>
-            <p>HERÓIS</p>
-            <p>UTENSÍLIOS</p>
+            <a href="produtospesquisa.php?categoria=Mangás">MANGÁS</a>
+            <a href="produtospesquisa.php?categoria=Vestuário">VESTUÁRIOS</a>
+            <a href="produtospesquisa.php?categoria=Decoração">DECORAÇÃO</a>
+            <a href="produtospesquisa.php?categoria=Funko Pop">FUNKO POP</a>
+            <a href="produtospesquisa.php?categoria=Acessórios">ACESSÓRIOS</a>
+            <a href="produtospesquisa.php?categoria=Cartas">CARTAS</a>
+            <a href="produtospesquisa.php?categoria=Comics">COMICS</a>
+            <a href="produtospesquisa.php?categoria=Utensílios">UTENSÍLIOS</a>
         </div>
 
         <div>
             <div class="institucional">
                 <h2>INSTITUCIONAL</h2>
-                <p>SOBRE NÓS</p>
+                <a href="/sobre.php">SOBRE NÓS</a>
                 <p>CONTATO</p>
-                <p>POLÍTICO DE PRIVACIDADE</p>
+                <p>POLÍTICA DE PRIVACIDADE</p>
                 <p>TROCAS E DEVOLUÇÕES</p>
             </div>
 
@@ -64,7 +64,7 @@
                 <p>MIKROSKOSMOS GEEK</p>
             </div>
         </div>
-
         <img src="../imagens/logoF.png" alt="">
+
     </section>
 </footer>

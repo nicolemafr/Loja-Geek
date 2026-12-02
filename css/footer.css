@@ -83,6 +83,15 @@ footer {
     gap: 50px;
     width: 100%;
 
+     a{
+        color: white;
+        text-decoration: none;
+        
+        &:hover{
+            color: #AC91CD;
+        }
+    }
+
     h2 {
         color: #F3F39C;
         font-family: 'Press Start 2P', display;
@@ -139,6 +148,8 @@ footer {
                     width: 25px;
                 }
             }
+
+            
         }
     }
 

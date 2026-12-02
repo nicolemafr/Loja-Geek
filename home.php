@@ -31,7 +31,7 @@
             <h1 class="h1-hero-1"><span class="span1">MUNDO PEQUENO </span>DEMAIS</h1>
             <h1 class="h1-hero-2">PARA <span class="span2">TANTOS UNIVERSOS</span></h1>
             <p>Dos mundos que você já conhece aos que ainda vai descobrir, seu próximo achado está aqui.</p>
-            <a class="btn-hero" href="">
+            <a class="btn-hero" href="/produtos.php">
                 <h4>EXPLORAR PRODUTOS</h4><img src="./imagens/setinha.png" alt="">
             </a>
         </div>
@@ -283,11 +283,11 @@
         </div>
         <div class="cards-promo">
             <div class="img-promo">
-                <img src="./img/cosplay9.png" alt="">
+                <img src="./img/vestuario8.png" alt="">
             </div>
             <div class="escrita-promo">
-                <h4>Fantasia AOT</h4>
-                <p>Cosplay</p>
+                <h4>Moletom Sukuna</h4>
+                <p>Vestuário</p>
                 <h3>R$ 149,90</h3>
                 <h2>R$ 93,50</h2>
             </div>

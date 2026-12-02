@@ -143,7 +143,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['finalizar_pedido'])) 
         <div class="identi">
             <h2>IDENTIFCAÇÃO</h2>
 
-            <p>Usamos seus dados para processar seu pedido, enviar atualizações de entrega e ofertas, conforme a nossa Política de Privacidade.</p>
+            <p>Usamos seus dados para processar seu pedido, enviar atualizações de entrega e ofertas, conforme a nossa
+                Política de Privacidade.</p>
 
             <form method="POST">
                 <input type="hidden" name="etapa" value="dados_pessoais">
@@ -184,7 +185,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['finalizar_pedido'])) 
                 <p>APROVAÇÃO IMEDIATA</p>
             </div>
 
-            
+
         </div>
         <div class="politica">
             <div class="titulo-politica">
@@ -233,7 +234,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['finalizar_pedido'])) 
     </form>
 
     <div class="modal-pix">
-
+        <h1>O QR CODE FOI GERADO</h1>
+        <div class="img"><img src="/imagens/qrcode.jpg" alt=""></div>
+        <p class="p-modal">O código expirará em 30 minutos</p>
+        <button class="btn-ok">
+            <p>OK</p>
+        </button>
     </div>
 
     <?php include "./view/footer.php" ?>

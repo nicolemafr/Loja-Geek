@@ -216,7 +216,8 @@ body {
     display: flex;
     gap: 10px;
     align-items: center;
-    img{
+
+    img {
         border: #F3F39C 2px solid;
         background-color: #2d2b30;
         border-radius: 6px;
@@ -231,18 +232,19 @@ body {
     display: flex;
     flex-direction: column;
     font-family: "Montserrat";
-    .p-bold{
+
+    .p-bold {
         color: white;
         font-weight: bold;
         font-size: 12px;
         width: 100%;
     }
 
-    .p-text{
+    .p-text {
         color: rgb(172, 172, 172);
         font-size: 12px;
         width: 80%;
-    
+
     }
 }
 
@@ -275,4 +277,58 @@ body {
         letter-spacing: 1.5px;
         cursor: pointer;
     }
+}
+
+.modal-pix {
+
+    gap: 5px;
+    top: 10%;
+    left: 30%;
+    border: 3px solid #AC91CD;
+    background-color: #282632;
+    border-radius: 12px;
+    width: 600px;
+    height: 400px;
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+
+    .img{
+        width: 400px;
+        height: 400px;
+        
+    }
+
+    h1{
+        color: #F3F39C;
+        font-family: "Press start 2p";
+        font-size: 22px;
+        
+    }
+    .btn-ok {
+        background-image: url(/imagens/botao-editar.png);
+        width: 100%;
+        border: none;
+        background-color: transparent;
+        height: 60px;
+        background-size: 100% 100%;
+        
+
+        p{
+            margin-top: -15px;
+            font-family: "Montserrat";
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+        }
+    }
+
+    .p-modal{
+        color: white;
+        font-family: "montserrat";
+        font-weight: 600;
+    }
+
 }
