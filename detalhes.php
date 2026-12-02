@@ -76,7 +76,7 @@ $infos = $itens[0];
             <?php foreach ($itens as $item) { ?>
                 <div class="produto">
                     <div class="info-produ">
-                        <img src="imagens/<?= htmlspecialchars($item['produto_imagem']) ?>" alt="">
+                        <img src="<?= htmlspecialchars($item['produto_imagem']) ?>" alt="">
 
                         <div>
                             <h1><?= htmlspecialchars($item['produto_nome']) ?></h1>

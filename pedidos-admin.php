@@ -55,6 +55,7 @@ $resultado = $conn->query($sql);
                     <p>DATA E HORA</p>
                     <p>TOTAL</p>
                     <p>STATUS</p>
+                    <p>EDITAR</p>
                 </div>
 
                 <?php for ($i = 0; $i < $resultado->num_rows; $i++) {
@@ -69,6 +70,8 @@ $resultado = $conn->query($sql);
                         <p class="total">R$<?= htmlspecialchars($pedido['preco_total']) ?></p>
 
                         <p class="status"><?= htmlspecialchars($pedido['status']) ?></p>
+
+                        <p class="editar"><img src="imagens-adim/Caneta-Editar.png" alt=""></p>
                     </div>
                 <?php } ?>
 

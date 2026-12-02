@@ -59,8 +59,7 @@ $produtoSelecionado = $resultado->fetch_object();
         <div class="infoProduto">
 
             <div class="text-info">
-                <h1>
-                    <<?= $produtoSelecionado->nome ?>< /h1>
+                <h1><?= $produtoSelecionado->nome ?></h1>
                         <p class="categoriatext"><?= $produtoSelecionado->subcategoria ?></p>
                         <h2 class="h2"><?= $produtoSelecionado->descricao ?></h2>
                         <div class="promo-card">

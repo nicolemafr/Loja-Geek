@@ -1,5 +1,5 @@
 <header>
-    <img src="../imagens-adim/LogoF.png" alt="" class="logo">
+    <a href="../home.php"><img src="../imagens-adim/LogoF.png" alt="" class="logo"></a>
 
     <div class="user">
         <p>ADMINISTRADOR</p>

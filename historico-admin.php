@@ -1,12 +1,49 @@
-<?php include "./data/conexao.php";
-$id = $_GET['id'];
-$sql = "SELECT itens_pedido.*, produtos.nome AS produto, categorias.nome AS categoria, pedidos.data_pedido as data FROM itens_pedido INNER JOIN produtos ON itens_pedido.id_produto = produtos.id_produto INNER JOIN categorias ON produtos.id_categoria = categorias.id_categoria INNER JOIN pedidos ON itens_pedido.id_pedido = pedidos.id_pedido WHERE itens_pedido.id_pedido =$id";
-$sql2 = "select nome, email from usuarios where id_usuario = $id";
-$sql3 = "select * from pedidos where id_usuario = $id";
-$resultado = $conn->query($sql);
-$resultado2 = $conn->query($sql2);
-$resultado3 = $conn->query($sql3);
+<?php
+include "./data/conexao.php";
+
+$id = intval($_GET['id']);
+
+$sql2 = "SELECT nome, email FROM usuarios WHERE id_usuario = ?";
+
+$stmt2 = $conn->prepare($sql2);
+$stmt2->bind_param("i", $id);
+$stmt2->execute();
+
+$resultado2 = $stmt2->get_result();
 $dados = $resultado2->fetch_assoc();
+
+$sql = "SELECT 
+            itens_pedido.*,
+            pedidos.id_pedido,
+            produtos.nome AS produto,
+            categorias.nome AS categoria,
+            pedidos.data_pedido AS data
+        FROM pedidos
+        INNER JOIN itens_pedido 
+            ON pedidos.id_pedido = itens_pedido.id_pedido
+        INNER JOIN produtos 
+            ON itens_pedido.id_produto = produtos.id_produto
+        INNER JOIN categorias 
+            ON produtos.id_categoria = categorias.id_categoria
+        WHERE pedidos.id_usuario = ?
+        ORDER BY pedidos.data_pedido DESC";
+
+$stmt = $conn->prepare($sql);
+$stmt->bind_param("i", $id);
+$stmt->execute();
+
+$resultado = $stmt->get_result();
+
+$sql3 = "SELECT
+            COUNT(DISTINCT pedidos.id_pedido) AS quantidade_compras,
+            COALESCE(SUM(itens_pedido.subtotal), 0) AS total_gasto FROM pedidos LEFT JOIN itens_pedido ON pedidos.id_pedido = itens_pedido.id_pedido WHERE pedidos.id_usuario = ?";
+
+$stmt3 = $conn->prepare($sql3);
+$stmt3->bind_param("i", $id);
+$stmt3->execute();
+
+$resultado3 = $stmt3->get_result();
+$totais = $resultado3->fetch_assoc();
 ?>
 
 <!DOCTYPE html>
@@ -53,37 +90,41 @@ $dados = $resultado2->fetch_assoc();
                     <p class="del">PREÇO</p>
                 </div>
 
-                <div class="itens">
-                    <?php for ($i = 0; $i < $resultado->num_rows; $i++) {
-                        $pedido = $resultado->fetch_assoc(); ?>
+                <?php while ($pedido = $resultado->fetch_assoc()) { ?>
+                    <div class="itens">
+
                         <p><?= htmlspecialchars($pedido['id_pedido']) ?></p>
 
-                        <p class="prodN"><?= htmlspecialchars($pedido['produto']) ?></p>
+                        <p class="prodN">
+                            <?= htmlspecialchars($pedido['produto']) ?>
+                        </p>
 
                         <p><?= htmlspecialchars($pedido['categoria']) ?></p>
 
                         <p><?= htmlspecialchars($pedido['data']) ?></p>
 
-                        <p>R$<?= htmlspecialchars($pedido['subtotal']) ?></p>
-                    <?php } ?>
-                </div>
+                        <p>R$ <?= number_format($pedido['subtotal'], 2, ',', '.') ?></p>
 
+                    </div>
+                <?php } ?>
             </div>
 
             <div class="compra">
                 <div class="QuanC">
                     <h2>Quantidade de Compras</h2>
 
-                    <?php if ($resultado->num_rows == 1) { ?>
-                        <h2><?= $resultado3->num_rows ?> vez</h2>
-                    <?php } else { ?>
-                        <h2><?= $resultado3->num_rows ?> vezes</h2>
-                    <?php } ?>
+                    <h2>
+                        <?= $totais['quantidade_compras'] ?>
+
+                        <?= $totais['quantidade_compras'] == 1 ? 'vez' : 'vezes' ?>
+                    </h2>
                 </div>
                 <div class="Total">
                     <h2>Total de Gasto</h2>
 
-                    <h2>R$187,00</h2>
+                    <h2>
+                        R$ <?= number_format($totais['total_gasto'], 2, ',', '.') ?>
+                    </h2>
                 </div>
             </div>
         </main>
