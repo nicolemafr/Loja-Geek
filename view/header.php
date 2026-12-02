@@ -62,7 +62,7 @@ $paginaAtual = basename($_SERVER['PHP_SELF']);
                     </a>
                 </div>
                 <div class="pedido">
-                    <a href="../detalhes.php">
+                    <a href="../historico.php">
                         MEUS PEDIDOS
                     </a>
                 </div>

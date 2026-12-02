@@ -1,11 +1,32 @@
-<?php include "./data/conexao.php";
-$id = $_GET['id'];
-$sql = "select itens_pedido.*, pedidos.status, pedidos.data_pedido, 
-pedidos.preco_total, produtos.* from pedidos INNER JOIN itens_pedido 
-ON pedidos.id_pedido = itens_pedido.id_pedido inner join produtos 
-on produtos.id_produto = itens_pedido.id_pedido where pedidos.id_pedido = $id";
-$resultado = $conn->query($sql);
-$infos = $resultado->fetch_assoc(); 
+<?php
+session_start();
+require "./data/conexao.php";
+
+$idUsuario = $_SESSION['usuario_id'] ?? 0;
+$idPedido = (int) ($_GET['id'] ?? 0);
+
+if (!$idUsuario) {
+    header("Location: login.php");
+    exit;
+}
+
+$sql = "SELECT itens_pedido.id_pedido, itens_pedido.id_produto, itens_pedido.quantidade, itens_pedido.preco_unitario, itens_pedido.subtotal, produtos.nome AS produto_nome, produtos.imagem AS produto_imagem, categorias.nome AS categoria, pedidos.status, pedidos.data_pedido, pedidos.preco_total FROM pedidos INNER JOIN itens_pedido ON pedidos.id_pedido = itens_pedido.id_pedido
+INNER JOIN produtos ON produtos.id_produto = itens_pedido.id_produto
+INNER JOIN categorias ON categorias.id_categoria = produtos.id_categoria WHERE pedidos.id_pedido = ? AND pedidos.id_usuario = ?";
+
+$stmt = $conn->prepare($sql);
+$stmt->bind_param("ii", $idPedido, $idUsuario);
+$stmt->execute();
+
+$resultado = $stmt->get_result();
+$itens = $resultado->fetch_all(MYSQLI_ASSOC);
+
+if (empty($itens)) {
+    echo "Pedido não encontrado.";
+    exit;
+}
+
+$infos = $itens[0];
 ?>
 
 <!DOCTYPE html>
@@ -35,33 +56,37 @@ $infos = $resultado->fetch_assoc();
                     <h3>Pedido #<?= htmlspecialchars($infos['id_pedido']) ?></h3>
                     <span><?= htmlspecialchars($infos['status']) ?></span>
                 </div>
-                <p> <img src="imagens/data.png" alt=""> Realizado em: <?= htmlspecialchars($infos['data_pedido']) ?></p>
+                <p> <img src="imagens/data.png" alt="">
+                    Realizado em: <?= date('d/m/Y', strtotime($infos['data_pedido'])) ?></p>
             </div>
 
             <div class="pago">
                 <p>Total pago</p>
-                <span>R$<?= htmlspecialchars($infos['preco_total']) ?></span>
+                <span>R$ <?= number_format($infos['preco_total'], 2, ',', '.') ?></span>
             </div>
         </div>
 
         <div class="item">
             <h2>Itens do Pedido</h2>
 
-            <div class="produto">
-                <div class="info-produ">
-                    <img src="imagens/produto1.png" alt="">
+            <?php foreach ($itens as $item) { ?>
+                <div class="produto">
+                    <div class="info-produ">
+                        <img src="imagens/<?= htmlspecialchars($item['produto_imagem']) ?>" alt="">
 
-                    <div>
-                        <h1>BONECO FUNKO POP SAKURA</h1>
-                        <h2>NARUTO</h2>
+                        <div>
+                            <h1><?= htmlspecialchars($item['produto_nome']) ?></h1>
+                            <h2><?= htmlspecialchars($item['categoria']) ?></h2>
+                        </div>
+                    </div>
+
+                    <div class="info-produ2">
+                        <p><?= htmlspecialchars($item['quantidade']) ?> unidade(s)</p>
+
+                        <h1>R$ <?= number_format($item['subtotal'], 2, ',', '.') ?></h1>
                     </div>
                 </div>
-
-                <div class="info-produ2">
-                    <p>1 unidade</p>
-                    <h1>R$93,00</h1>
-                </div>
-            </div>
+            <?php } ?>
         </div>
 
         <div class="pagamento">
