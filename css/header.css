@@ -1,3 +1,26 @@
+/* Define a largura (vertical) e altura (horizontal) bem fina */
+::-webkit-scrollbar {
+    width: 5px;
+    height: 8px;
+}
+
+/* Fundo transparente para ficar invisível ou discreto */
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* O puxador (thumb) fino */
+::-webkit-scrollbar-thumb {
+    background: #AC91CD;
+    border-radius: 10px;
+}
+
+/* Muda de cor ao passar o mouse */
+::-webkit-scrollbar-thumb:hover {
+    background: #AC91CD;
+}
+
+
 * {
     padding: 0;
     margin: 0;

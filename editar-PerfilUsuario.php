@@ -72,7 +72,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <input placeholder="Altere aqui sua senha" type="password" name="senha" id="senha" required>
 
                 <div class="btn-editar">
-                    <button type="submit" class="btn-alterar"> ALTERAR </button>
+                    <button type="submit"><p>ALTERAR</p></button>
                 </div>
             </form>
 

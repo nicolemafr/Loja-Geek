@@ -183,6 +183,44 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['finalizar_pedido'])) 
                 <h1>PIX</h1>
                 <p>APROVAÇÃO IMEDIATA</p>
             </div>
+
+            
+        </div>
+        <div class="politica">
+            <div class="titulo-politica">
+                <h4>ANTES DE FINALIZAR</h4>
+                <h3>Políticas de compra</h3>
+            </div>
+            <div class="texto-container">
+                <div class="texto-caixa">
+                    <img src="/imagens/relogio.png" alt="">
+                    <div class="texto">
+                        <p class="p-bold">Pagamento em até 30 minutos</p>
+                        <p class="p-text">Após esse prazo, o pedido é cancelado automaticamente.</p>
+                    </div>
+                </div>
+                <div class="texto-caixa">
+                    <img src="/imagens/cadeado.png" alt="">
+                    <div class="texto">
+                        <p class="p-bold">Produto reservado após aprovação</p>
+                        <p class="p-text">A separação começa assim que o Pix for confirmado.</p>
+                    </div>
+                </div>
+                <div class="texto-caixa">
+                    <img src="/imagens/re.png" alt="">
+                    <div class="texto">
+                        <p class="p-bold">Trocas em até 7 dias</p>
+                        <p class="p-text">O item deve estar sem uso e em sua embalagem original.</p>
+                    </div>
+                </div>
+                <div class="texto-caixa">
+                    <img src="imagens/Check.png" alt="">
+                    <div class="texto">
+                        <p class="p-bold">Compra protegida.</p>
+                        <p class="p-text">Seus dados são utilizados somente para processar o pedido.</p>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -190,10 +228,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['finalizar_pedido'])) 
         <button type="submit" name="finalizar_pedido">
             FINALIZAR COMPRA
         </button>
-
         <img src="imagens/botao-editar.png" alt="">
     </div>
     </form>
+
+    <div class="modal-pix">
+
+    </div>
 
     <?php include "./view/footer.php" ?>
 </body>

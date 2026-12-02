@@ -21,7 +21,7 @@ body {
 }
 
 .body {
-    margin-top: 75px;
+    margin-top: 30px;
     width: 100%;
     display: flex;
     align-items: center;
@@ -129,11 +129,11 @@ body {
 
 
 .paga {
-    width: 80%;
-    margin: 0 auto;
-
+    width: 91%;
+    margin-left: 60px;
     display: flex;
-    flex-direction: column;
+    align-items: center;
+    position: relative;
     padding: 25px;
     border: 2px solid #AC91CD;
     border-radius: 15px;
@@ -143,6 +143,9 @@ body {
         font-size: 20px;
         font-family: 'Press Start 2P', display;
         color: #F3F39C;
+        position: absolute;
+        top: 20px;
+        left: 40px;
     }
 
     .option {
@@ -151,7 +154,7 @@ body {
         gap: 25px;
         border: 2px solid #AC91CD;
         padding: 25px;
-        width: 45%;
+        width: 65%;
         margin: 20px 10px;
         border-radius: 20px;
 
@@ -173,6 +176,73 @@ body {
             color: white;
             font-family: 'Montserrat', sans-serif;
         }
+    }
+}
+
+.politica {
+    display: flex;
+    flex-direction: column;
+    border-left: 1px #AC91CD solid;
+    padding-left: 25px;
+    gap: 15px;
+}
+
+.titulo-politica {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+
+    h4 {
+        font-family: "montserrat";
+        color: #AC91CD;
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+    h3 {
+        font-family: "Montserrat";
+        color: white;
+        font-size: 20px;
+    }
+}
+
+.texto-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px 10px
+}
+
+.texto-caixa {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    img{
+        border: #F3F39C 2px solid;
+        background-color: #2d2b30;
+        border-radius: 6px;
+        padding: 5px;
+        width: 30px;
+        height: 30px;
+        background-size: 100% 100%;
+    }
+}
+
+.texto {
+    display: flex;
+    flex-direction: column;
+    font-family: "Montserrat";
+    .p-bold{
+        color: white;
+        font-weight: bold;
+        font-size: 12px;
+        width: 100%;
+    }
+
+    .p-text{
+        color: rgb(172, 172, 172);
+        font-size: 12px;
+        width: 80%;
+    
     }
 }
 
