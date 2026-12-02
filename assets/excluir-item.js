@@ -1,7 +1,6 @@
 const botoesExcluir = document.querySelectorAll(".excluir");
 
 botoesExcluir.forEach((botao) => {
-
     botao.addEventListener("click", () => {
 
         const idProduto = botao.dataset.id;
