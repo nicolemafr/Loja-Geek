@@ -31,6 +31,7 @@ body {
         justify-content: center;
         flex-wrap: wrap;
         gap: 25px;
+        margin-top: 15px;
     }
 
     .pedido {
@@ -99,6 +100,14 @@ body {
             }
         }
     }
+}
+
+.PP {
+    color: #f74f4f;
+}
+
+.PA {
+    color: #B3C992;
 }
 
 /*

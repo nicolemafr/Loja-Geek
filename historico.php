@@ -9,7 +9,7 @@ if (!$idUsuario) {
     exit;
 }
 
-$sql = "SELECT * FROM pedidos WHERE id_usuario = ? ORDER BY data_pedido DESC";
+$sql = "SELECT * FROM pedidos WHERE id_usuario = ? ORDER BY data_pedido ASC";
 
 $stmt = $conn->prepare($sql);
 $stmt->bind_param("i", $idUsuario);
@@ -60,9 +60,11 @@ $resultado = $stmt->get_result();
                             R$ <?= number_format($pedido['preco_total'], 2, ',', '.') ?>
                         </p>
 
-                        <p class="status">
-                            <?= htmlspecialchars($pedido['status']) ?>
-                        </p>
+                        <?php if ($pedido['status'] === 'pendente') { ?>
+                            <p class="PP"><?= htmlspecialchars($pedido['status']) ?></p>
+                        <?php } else { ?>
+                            <p class="PA"><?= htmlspecialchars($pedido['status']) ?></p>
+                        <?php } ?>
                     </div>
 
                     <a href="detalhes.php?id=<?= $pedido['id_pedido'] ?>" class="detalhes">
