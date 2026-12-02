@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 
 <head>
     <meta charset="UTF-8">
@@ -99,7 +99,7 @@
                         <p>15 PRODUTOS</p>
                         <h3>FUNKO POP</h3>
                     </div>
-                    <a href="produtospesquisa.php?categoria=Funko Pop"><img class="btn-seta" src="./imagens/botao-seta.png" alt=""></a>
+                    <a href="produtospesquisa.php?categoria=Funko+Pop"><img class="btn-seta" src="./imagens/botao-seta.png" alt=""></a>
                 </div>
             </div>
             <div class="card">

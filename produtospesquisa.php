@@ -60,6 +60,24 @@ $resultado = $stmt->get_result();
             </button>
 
             <button type="button"
+                class="<?= $categoria == 'Cartas' ? 'selected' : '' ?>"
+                onclick="filtrarCategoria('Cartas')">
+                Cartas
+            </button>
+
+            <button type="button"
+                class="<?= $categoria == 'Comics' ? 'selected' : '' ?>"
+                onclick="filtrarCategoria('Comics')">
+                Comics
+            </button>
+
+            <button type="button"
+                class="<?= $categoria == 'Utensílios' ? 'selected' : '' ?>"
+                onclick="filtrarCategoria('Utensílios')">
+                Utensílios
+            </button>
+
+            <button type="button"
                 class="<?= $categoria == 'Mangás' ? 'selected' : '' ?>"
                 onclick="filtrarCategoria('Mangás')">
                 Mangás
@@ -87,12 +105,6 @@ $resultado = $stmt->get_result();
                 class="<?= $categoria == 'Decoração' ? 'selected' : '' ?>"
                 onclick="filtrarCategoria('Decoração')">
                 Decoração
-            </button>
-
-            <button type="button"
-                class="<?= $categoria == 'Games' ? 'selected' : '' ?>"
-                onclick="filtrarCategoria('Games')">
-                Games
             </button>
 
             <div class="Fpreco">
