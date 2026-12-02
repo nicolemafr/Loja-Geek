@@ -1,8 +1,12 @@
 <?php include "./data/conexao.php";
 $id = $_GET['id'];
 $sql = "SELECT categorias.*, produtos.quantidade_estoque, produtos.imagem, produtos.nome as produto_nome FROM categorias left JOIN produtos  ON categorias.id_categoria = produtos.id_categoria WHERE categorias.id_categoria = $id";
+$sql2 = "SELECT COUNT(*) AS total, SUM(CASE WHEN quantidade_estoque >= 15 THEN 1 ELSE 0 END) AS em_estoque, SUM(CASE WHEN quantidade_estoque BETWEEN 1 AND 14 THEN 1 ELSE 0 END) AS estoque_baixo, SUM(CASE WHEN quantidade_estoque = 0 THEN 1 ELSE 0 END) AS esgotados FROM produtos";
+
 $resultado = $conn->query($sql);
 $dados = $resultado->fetch_assoc();
+$resultado2 = $conn->query($sql2);
+$estoque = $resultado2->fetch_assoc();
 ?>
 
 <!DOCTYPE html>
@@ -44,17 +48,17 @@ $dados = $resultado->fetch_assoc();
                 <div class="caixa estoque">
                     <p>Em estoque</p>
 
-                    <span>12</span>
+                    <span><?= $estoque['em_estoque'] ?></span>
                 </div>
                 <div class="caixa estoqueB">
                     <p>Estoque baixo</p>
 
-                    <span>3</span>
+                    <span><?= $estoque['estoque_baixo'] ?></span>
                 </div>
                 <div class="caixa esgotado">
                     <p>Esgotados</p>
 
-                    <span>1</span>
+                    <span><?= $estoque['esgotados'] ?></span>
                 </div>
             </div>
 
@@ -66,21 +70,30 @@ $dados = $resultado->fetch_assoc();
                     <p>STATUS</p>
                     <p>DELETAR</p>
                 </div>
-                <?php for ($i = 0; $i < $resultado->num_rows; $i++) {?>
-                <div class="itens">
-                    <div class="produto">
-                        <img src="<?= $dados['imagem'] ?>" alt="">
-                        <p><?= $dados['produto_nome'] ?></p>
+                <?php
+                $resultado->data_seek(0);
+
+                while ($produto = $resultado->fetch_assoc()) {
+                    if ($produto['produto_nome'] === null) {
+                        continue;
+                    }
+                ?>
+                    <div class="itens">
+                        <div class="produto">
+                            <img src="<?= htmlspecialchars($produto['imagem']) ?>" alt="">
+                            <p><?= htmlspecialchars($produto['produto_nome']) ?></p>
+                        </div>
+
+                        <p class="quantidade">
+                            <?= $produto['quantidade_estoque'] ?>
+                        </p>
+
+                        <p class="em-estoque">Em estoque</p>
+
+                        <div class="acoes">
+                            <img src="imagens-adim/Lixeira-perfil.png" alt="Excluir">
+                        </div>
                     </div>
-
-                    <p class="quantidade"><?= $dados['quantidade_estoque'] ?></p>
-
-                    <p class="em-estoque">Em estoque</p>
-
-                    <div class="acoes">
-                        <img src="imagens-adim/Lixeira-perfil.png" alt="Excluir">
-                    </div>
-                </div>
                 <?php } ?>
             </div>
         </main>

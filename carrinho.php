@@ -19,7 +19,7 @@ foreach ($carrinho as $idProduto => $quantidade) {
         produtos.id_produto,
         produtos.nome,
         categorias.nome AS categoria,
-        produtos.imagem2,
+        produtos.imagem,
         produtos.quantidade_estoque as quantidadeEstoque,
         produtos.preco
     FROM produtos
@@ -87,7 +87,7 @@ $total = $subtotal + $entrega;
 
                     <div class="produto">
                         <div class="prodinfo">
-                            <img src="<?= $produto->imagem2 ?>" alt="">
+                            <img src="<?= $produto->imagem ?>" alt="">
 
                             <div>
                                 <h3><?= $produto->nome ?></h3>

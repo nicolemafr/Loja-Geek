@@ -5,9 +5,9 @@ $sql2 = "select subcategorias.nome
 from produtos
 inner join subcategorias
 on subcategorias.id_subcategoria = produtos.id_subcategoria";
-$resultado2 = $conn->query($sql2);
 
 $resultado = $conn->query($sql);
+$resultado2 = $conn->query($sql2);
 ?>
 
 <!DOCTYPE html>
@@ -53,7 +53,8 @@ $resultado = $conn->query($sql);
 
             <div class="produto">
 
-                <a href="produto.php?id=<?= $produto['id_produto'] ?>"><img src="imagens/produto1.png" alt="">
+                <a href="produto.php?id=<?= $produto['id_produto'] ?>">
+                    <img src="<?= $produto['imagem'] ?>" alt="" class="img">
                     <h3><?= htmlspecialchars($produto['nome']) ?></h3>
                     <p><?= htmlspecialchars($subcategoria['nome']) ?></p>
 
