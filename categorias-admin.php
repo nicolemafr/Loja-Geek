@@ -21,11 +21,11 @@ $resultado = $conn->query($sql);
     <div class="body">
         <div class="nav">
             <nav>
-                <a href="painel.php">Painel</a>
-                <a href="usuários.php">Usuários</a>
-                <a class="selected" href="categorias.php">Categorias</a>
-                <a href="pedidos.php">Pedidos</a>
-                <a href="produtos.php">Produtos</a>
+                <a href="painel-admin.php">Painel</a>
+                <a href="usuários-admin.php">Usuários</a>
+                <a class="selected" href="categorias-admin.php">Categorias</a>
+                <a href="pedidos-admin.php">Pedidos</a>
+                <a href="produtos-admin.php">Produtos</a>
 
                 <button type="button">Sair</button>
             </nav>
@@ -37,7 +37,7 @@ $resultado = $conn->query($sql);
             <div class="caixas">
                 <?php for ($i = 0; $i < $resultado->num_rows; $i++) {
                     $categoria = $resultado->fetch_assoc(); ?>
-                    <a href="editar-categorias.php?id=<?= ($categoria['id_categoria']) ?>" class="caixa">
+                    <a href="editar-categorias-admin.php?id=<?= ($categoria['id_categoria']) ?>" class="caixa">
                         <div class="Fundo">
                             <img src="<?= htmlspecialchars($categoria['imagem']) ?>" alt="">
                         </div>

@@ -26,18 +26,18 @@ $dados = $resultado2->fetch_assoc();
     <div class="body">
         <div class="nav">
             <nav>
-                <a href="painel.php">Painel</a>
-                <a class="selected" href="usuários.php">Usuários</a>
-                <a href="categorias.php">Categorias</a>
-                <a href="pedidos.php">Pedidos</a>
-                <a href="produtos.php">Produtos</a>
+                <a href="painel-admin.php">Painel</a>
+                <a class="selected" href="usuários-admin.php">Usuários</a>
+                <a href="categorias-admin.php">Categorias</a>
+                <a href="pedidos-admin.php">Pedidos</a>
+                <a href="produtos-admin.php">Produtos</a>
 
                 <button type="button">Sair</button>
             </nav>
         </div>
 
         <main>
-            <h1> <a href="usuários.php"><img src="imagens-adim/left.png" alt=""></a> HISTORICO DO USUARIO</h1>
+            <h1> <a href="usuários-admin.php"><img src="imagens-adim/left.png" alt=""></a> HISTORICO DO USUARIO</h1>
 
             <div class="nome">
                 <h2><?= $dados['nome'] ?></h2>

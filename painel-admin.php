@@ -20,7 +20,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['excluir_produto'])) {
     $stmt->bind_param("i", $id);
 
     if ($stmt->execute()) {
-        header("Location: painel.php");
+        header("Location: painel-admin.php");
         exit;
     }
 }
@@ -43,11 +43,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['excluir_produto'])) {
     <div class="body">
         <div class="nav">
             <nav>
-                <a class="selected" href="painel.php">Painel</a>
-                <a href="usuários.php">Usuários</a>
-                <a href="categorias.php">Categorias</a>
-                <a href="pedidos.php">Pedidos</a>
-                <a href="produtos.php">Produtos</a>
+                <a class="selected" href="painel-admin.php">Painel</a>
+                <a href="usuários-admin.php">Usuários</a>
+                <a href="categorias-admin.php">Categorias</a>
+                <a href="pedidos-admin.php">Pedidos</a>
+                <a href="produtos-admin.php">Produtos</a>
 
                 <button type="button">Sair</button>
             </nav>

@@ -11,7 +11,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['excluir_produto'])) {
     $stmt->bind_param("i", $id);
 
     if ($stmt->execute()) {
-        header("Location: produtos.php");
+        header("Location: produtos-admin.php");
         exit;
     }
 }
@@ -148,11 +148,11 @@ $subcategorias = $conn->query("SELECT * FROM subcategorias ORDER BY nome");
     <div class="body">
         <div class="nav">
             <nav>
-                <a href="painel.php">Painel</a>
-                <a href="usuários.php">Usuários</a>
-                <a href="categorias.php">Categorias</a>
-                <a href="pedidos.php">Pedidos</a>
-                <a class="selected" href="produtos.php">Produtos</a>
+                <a href="painel-admin.php">Painel</a>
+                <a href="usuários-admin.php">Usuários</a>
+                <a href="categorias-admin.php">Categorias</a>
+                <a href="pedidos-admin.php">Pedidos</a>
+                <a class="selected" href="produtos-admin.php">Produtos</a>
 
                 <button type="button">Sair</button>
             </nav>
@@ -193,7 +193,7 @@ $subcategorias = $conn->query("SELECT * FROM subcategorias ORDER BY nome");
 
                             <?php if ($produto['pode_excluir']) { ?>
                                 <div class="acoes">
-                                    <form method="POST" action="produtos.php">
+                                    <form method="POST" action="produtos-admin.php">
                                         <input type="hidden" name="id_produto" value="<?= $produto['id_produto'] ?>">
 
                                         <button type="submit" name="excluir_produto">
