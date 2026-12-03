@@ -39,7 +39,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['excluir_usuario'])) {
                 <a href="pedidos-admin.php">Pedidos</a>
                 <a href="produtos-admin.php">Produtos</a>
 
-                <button type="button">Sair</button>
+                <a href="../logout.php" class="sair">Sair</a>
             </nav>
         </div>
 
