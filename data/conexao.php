@@ -2,7 +2,7 @@
 $host = "localhost";
 $user = "root";
 $dbname = "Loja_Geek";
-$password = "Alisson050698";
+$password = "root";
 
 $conn = new mysqli($host, $user, $password, $dbname);
 
