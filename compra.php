@@ -5,6 +5,7 @@ require "./data/conexao.php";
 $mensagem_erro = "";
 $idUsuario = $_SESSION["usuario_id"] ?? 0;
 $carrinho = $_SESSION["carrinho"] ?? [];
+$pedido_finalizado = false;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['finalizar_pedido'])) {
     $email = trim($_POST['email'] ?? '');
@@ -76,9 +77,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['finalizar_pedido'])) 
             $stmt->bind_param("id", $idUsuario, $total);
             $stmt->execute();
             $idPedido = $conn->insert_id;
-
-            $stmt->execute();
-            $idPedido = $conn->insert_id;
             $sql2 = "INSERT INTO itens_pedido (id_pedido, id_produto, quantidade, preco_unitario, subtotal) VALUES (?, ?, ?, ?, ?)";
             $stmt2 = $conn->prepare($sql2);
 
@@ -109,7 +107,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['finalizar_pedido'])) 
 
             $conn->commit();
             unset($_SESSION['carrinho']);
-            header("Location: home.php");
+           
+
+            $pedido_finalizado = true;
             exit;
         } catch (mysqli_sql_exception $e) {
             $conn->rollback();
@@ -226,23 +226,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['finalizar_pedido'])) 
     </div>
 
     <div class="finalizar">
-        <button type="submit" name="finalizar_pedido">
+        <button id="btn-finalizar" type="submit" name="finalizar_pedido">
             FINALIZAR COMPRA
         </button>
         <img src="imagens/botao-editar.png" alt="">
     </div>
     </form>
 
-    <div class="modal-pix">
+    <div  class="modal-pix" <?= $pedido_finalizado ? 'isOpen' : ''?>>
         <h1>O QR CODE FOI GERADO</h1>
-        <div class="img"><img src="/imagens/qrcode.jpg" alt=""></div>
+        <div class="img"><img src="/imagens/qrcode.png" alt=""></div>
         <p class="p-modal">O código expirará em 30 minutos</p>
-        <button class="btn-ok">
+        <button id="btn-ok" class="btn-ok">
             <p>OK</p>
         </button>
     </div>
 
     <?php include "./view/footer.php" ?>
+    <script src="modal-pix.js"></script>
 </body>
 
 </html>
