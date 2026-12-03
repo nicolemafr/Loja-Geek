@@ -140,7 +140,7 @@ $resultado = $stmt->get_result();
 
                     <?php while ($produto = $resultado->fetch_assoc()) { ?>
                         <div class="produto">
-                            <img src="<?= htmlspecialchars($produto['imagem']) ?>" alt="">
+                            <img src="<?= htmlspecialchars($produto['imagem']) ?>" alt="" class="img">
 
                             <h3><?= htmlspecialchars($produto['nome']) ?></h3>
 

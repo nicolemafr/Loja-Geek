@@ -154,7 +154,7 @@ $subcategorias = $conn->query("SELECT * FROM subcategorias ORDER BY nome");
                 <a href="pedidos-admin.php">Pedidos</a>
                 <a class="selected" href="produtos-admin.php">Produtos</a>
 
-                <button type="button">Sair</button>
+                <a href="../logout.php" class="sair">Sair</a>
             </nav>
         </div>
 

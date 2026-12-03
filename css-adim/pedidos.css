@@ -38,7 +38,7 @@ body {
             font-weight: 900;
         }
 
-        button {
+        .sair {
             padding: 15px;
             padding-left: 40px;
             width: 300px;

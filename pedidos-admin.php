@@ -27,7 +27,7 @@ $resultado = $conn->query($sql);
                 <a class="selected" href="pedidos-admin.php">Pedidos</a>
                 <a href="produtos-admin.php">Produtos</a>
 
-                <button type="button">Sair</button>
+                <a href="../logout.php" class="sair">Sair</a>
             </nav>
         </div>
 
