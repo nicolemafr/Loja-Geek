@@ -25,19 +25,6 @@ $resultado2 = $conn->query($sql2);
 <body>
     <?php include "./view/header.php" ?>
 
-    <div class="top">
-        <nav>
-            <p>MANGAS <img src="imagens/arrow_down.png" alt=""> </p>
-            <p>VESTUÁRIO <img src="imagens/arrow_down.png" alt=""> </p>
-            <p>DECORAÇÃO <img src="imagens/arrow_down.png" alt=""> </p>
-            <p>FUNK POP <img src="imagens/arrow_down.png" alt=""> </p>
-            <p>ACESSORIOS <img src="imagens/arrow_down.png" alt=""> </p>
-            <p>CARTAS <img src="imagens/arrow_down.png" alt=""> </p>
-            <p>COMISCS <img src="imagens/arrow_down.png" alt=""> </p>
-            <p>UTENSILIOS <img src="imagens/arrow_down.png" alt=""> </p>
-        </nav>
-    </div>
-
     <div class="info-top">
         <div class="text">
             <h2>NAVEGUE</h2>
