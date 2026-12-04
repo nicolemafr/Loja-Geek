@@ -151,9 +151,15 @@ $resultado = $stmt->get_result();
                                     <p><span></span> Esgotado</p>
                                 <?php } ?>
 
-                                <button class="BtnCarrinho" data-id="<?= $produto['id_produto'] ?>">
-                                    <img src="imagens/Carrinho 2.png" alt="Carrinho">
-                                </button>
+                                <form method="POST" action="adicionar-carrinho.php">
+                                    <input type="hidden" name="id_produto" value="<?= $produto['id_produto'] ?>">
+                                    <input type="hidden" name="quantidade" value="1">
+
+                                    <button type="submit" name="adicionar_produto" class="BtnCarrinho" <?= $produto['quantidade_estoque'] <= 0 ? 'disabled' : '' ?>>
+                                        <img src="imagens/Carrinho 2.png" alt="Carrinho">
+                                    </button>
+
+                                </form>
                             </div>
                         </div>
                     <?php } ?>

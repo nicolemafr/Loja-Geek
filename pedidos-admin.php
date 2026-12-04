@@ -71,13 +71,43 @@ $resultado = $conn->query($sql);
 
                         <p class="status"><?= htmlspecialchars($pedido['status']) ?></p>
 
-                        <p class="editar"><img src="imagens-adim/Caneta-Editar.png" alt=""></p>
+                        <button type="button" class="editar" data-id="<?= $pedido['id_pedido'] ?>" data-status="<?= htmlspecialchars($pedido['status']) ?>"> <img src="imagens-adim/Caneta-Editar.png" alt="Editar"> </button>
                     </div>
                 <?php } ?>
 
             </div>
         </main>
     </div>
+
+    <div class="modal" id="modalEditar">
+        <div class="modal-conteudo">
+            <button type="button" class="fechar" id="fecharModal">
+                &times;
+            </button>
+
+            <h2>EDITAR PEDIDO</h2>
+
+            <form action="atualizar-pedido.php" method="POST">
+                <input type="hidden" name="id_pedido" id="idPedido">
+
+                <label>Status do pedido</label>
+                <select name="status" id="statusPedido" required>
+                    <option value="pendente">Pendente</option>
+                    <option value="processando">Processando</option>
+                    <option value="enviado">Enviado</option>
+                    <option value="pago">Pago</option>
+                    <option value="entregue">Entregue</option>
+                    <option value="cancelado">Cancelado</option>
+                </select>
+
+                <button type="submit" class="salvar">
+                    SALVAR ALTERAÇÕES
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="./assets/pedido-modal.js"></script>
 </body>
 
 </html>

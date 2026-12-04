@@ -102,15 +102,9 @@ body {
     }
 }
 
-.PP {
+.PP, .PC {
     color: #f74f4f;
 }
-
 .PA {
     color: #B3C992;
 }
-
-/*
-font-family: 'Montserrat', sans-serif;
-font-family: 'Press Start 2P', display;
-*/

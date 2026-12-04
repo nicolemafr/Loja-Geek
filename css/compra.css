@@ -54,25 +54,19 @@ body {
         width: 450px;
     }
 
-    form {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
+    label {
+        color: #F3F39C;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 14px;
+    }
 
-        label {
-            color: #F3F39C;
-            font-family: 'Montserrat', sans-serif;
-            font-size: 14px;
-        }
-
-        input {
-            padding: 10px 15px;
-            width: 100%;
-            background: transparent;
-            border: 2px solid #AC91CD;
-            border-radius: 10px;
-            color: white;
-        }
+    input {
+        padding: 10px 15px;
+        width: 100%;
+        background: transparent;
+        border: 2px solid #AC91CD;
+        border-radius: 10px;
+        color: white;
     }
 }
 
@@ -279,10 +273,8 @@ body {
     }
 }
 
-
 .modal-pix {
     display: none;
-    
     gap: 13px;
     top: 20%;
     left: 33%;
@@ -290,26 +282,27 @@ body {
     background-color: #282632;
     border-radius: 12px;
     width: 500px;
-    
+
     position: absolute;
     flex-direction: column;
     align-items: center;
     justify-content: top;
     padding: 25px 20px 10px 20px;
-    
-    .img{
+
+    .img {
         display: flex;
         width: 300px;
         height: 300px;
-        
+
     }
-    
-    h1{
+
+    h1 {
         color: #F3F39C;
         font-family: "Press start 2p";
         font-size: 22px;
-        
+
     }
+
     .btn-ok {
         background-image: url(/imagens/botao-editar.png);
         width: 100%;
@@ -317,9 +310,9 @@ body {
         background-color: transparent;
         height: 60px;
         background-size: 100% 100%;
-        
-        
-        p{
+
+
+        p {
             margin-top: -15px;
             font-family: "Montserrat";
             color: white;
@@ -327,15 +320,15 @@ body {
             font-size: 18px;
         }
     }
-    
-    .p-modal{
+
+    .p-modal {
         color: white;
         font-family: "montserrat";
         font-weight: 600;
     }
-    
+
 }
 
-.modal-pix.isOpen{
+.modal-pix.isOpen {
     display: flex;
 }

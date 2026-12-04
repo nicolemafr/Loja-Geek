@@ -51,7 +51,7 @@ body {
                 align-items: center;
                 gap: 15px;
 
-                .PP {
+                .PP, .PC {
                     color: #f74f4f;
                     padding: 5px 15px;
                     border-radius: 10px;
@@ -172,7 +172,7 @@ body {
             }
         }
 
-        .PP {
+        .PP, .PC {
             color: #f74f4f;
             border: 2px #f74f4f solid;
             padding: 5px 15px;

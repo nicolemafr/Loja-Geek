@@ -61,9 +61,11 @@ $resultado = $stmt->get_result();
                         </p>
 
                         <?php if ($pedido['status'] === 'pendente') { ?>
-                            <p class="PP"><?= htmlspecialchars($pedido['status']) ?></p>
+                            <p class="PP">Pendente</p>
+                        <?php } elseif ($pedido['status'] === 'cancelado') { ?>
+                            <p class="PC">Cancelado</p>
                         <?php } else { ?>
-                            <p class="PA"><?= htmlspecialchars($pedido['status']) ?></p>
+                            <p class="PA">Aprovado</p>
                         <?php } ?>
                     </div>
 

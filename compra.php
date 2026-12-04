@@ -109,7 +109,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['finalizar_pedido'])) 
             unset($_SESSION['carrinho']);
 
             $pedido_finalizado = true;
-            header("Location: historico.php");
         } catch (mysqli_sql_exception $e) {
             $conn->rollback();
             $mensagem_erro = "Não foi possível finalizar o pedido. Tente novamente.";
@@ -138,103 +137,107 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['finalizar_pedido'])) 
 
     <img src="imagens/Fcarrinhoecompra.png" alt="" class="fundo">
 
-    <div class="body">
-        <div class="identi">
-            <h2>IDENTIFCAÇÃO</h2>
+    <form method="POST">
+        <div class="body">
+            <div class="identi">
+                <h2>IDENTIFICAÇÃO</h2>
 
-            <p>Usamos seus dados para processar seu pedido, enviar atualizações de entrega e ofertas, conforme a nossa
-                Política de Privacidade.</p>
-
-            <form method="POST">
-                <input type="hidden" name="etapa" value="dados_pessoais">
+                <p>Usamos seus dados para processar seu pedido, enviar atualizações de entrega e ofertas, conforme a nossa Política de Privacidade.</p>
 
                 <label>Email</label>
                 <input type="email" name="email" required>
 
                 <label>CPF</label>
                 <input type="text" name="cpf" required>
-        </div>
-
-        <div class="endetre">
-            <h2>ENDEREÇO DE ENTREGA</h2>
-            <input type="hidden" name="etapa" value="entrega">
-
-            <label>Nome do destinatário</label>
-            <input type="text" name="nome" required>
-
-            <label>Telefone</label>
-            <input type="text" name="telefone" required>
-
-            <label>CEP</label>
-            <input type="text" name="cep" required>
-
-            <p class="cep">Não sabe seu CEP?</p>
-        </div>
-
-    </div>
-
-    <div class="paga">
-        <h2>PAGAMENTO</h2>
-
-        <div class="option">
-            <div class="bola"></div>
-
-            <div>
-                <h1>PIX</h1>
-                <p>APROVAÇÃO IMEDIATA</p>
             </div>
 
+            <div class="endetre">
+                <h2>ENDEREÇO DE ENTREGA</h2>
 
-        </div>
-        <div class="politica">
-            <div class="titulo-politica">
-                <h4>ANTES DE FINALIZAR</h4>
-                <h3>Políticas de compra</h3>
-            </div>
-            <div class="texto-container">
-                <div class="texto-caixa">
-                    <img src="/imagens/relogio.png" alt="">
-                    <div class="texto">
-                        <p class="p-bold">Pagamento em até 30 minutos</p>
-                        <p class="p-text">Após esse prazo, o pedido é cancelado automaticamente.</p>
-                    </div>
-                </div>
-                <div class="texto-caixa">
-                    <img src="/imagens/cadeado.png" alt="">
-                    <div class="texto">
-                        <p class="p-bold">Produto reservado após aprovação</p>
-                        <p class="p-text">A separação começa assim que o Pix for confirmado.</p>
-                    </div>
-                </div>
-                <div class="texto-caixa">
-                    <img src="/imagens/re.png" alt="">
-                    <div class="texto">
-                        <p class="p-bold">Trocas em até 7 dias</p>
-                        <p class="p-text">O item deve estar sem uso e em sua embalagem original.</p>
-                    </div>
-                </div>
-                <div class="texto-caixa">
-                    <img src="imagens/Check.png" alt="">
-                    <div class="texto">
-                        <p class="p-bold">Compra protegida.</p>
-                        <p class="p-text">Seus dados são utilizados somente para processar o pedido.</p>
-                    </div>
-                </div>
+                <label>Nome do destinatário</label>
+                <input type="text" name="nome" required>
+
+                <label>Telefone</label>
+                <input type="text" name="telefone" required>
+
+                <label>CEP</label>
+                <input type="text" name="cep" required>
+
+                <p class="cep">Não sabe seu CEP?</p>
             </div>
         </div>
-    </div>
 
-    <div class="finalizar">
-        <button id="btn-finalizar" type="submit" name="finalizar_pedido">
-            FINALIZAR COMPRA
-        </button>
-        <img src="imagens/botao-editar.png" alt="">
-    </div>
+        <div class="paga">
+            <h2>PAGAMENTO</h2>
+
+            <div class="option">
+                <div class="bola"></div>
+
+                <div>
+                    <h1>PIX</h1>
+                    <p>APROVAÇÃO IMEDIATA</p>
+                </div>
+            </div>
+
+            <div class="politica">
+                <div class="titulo-politica">
+                    <h4>ANTES DE FINALIZAR</h4>
+                    <h3>Políticas de compra</h3>
+                </div>
+
+                <div class="texto-container">
+                    <div class="texto-caixa">
+                        <img src="/imagens/relogio.png" alt="">
+                        <div class="texto">
+                            <p class="p-bold">Pagamento em até 30 minutos</p>
+                            <p class="p-text">Após esse prazo, o pedido é cancelado automaticamente.</p>
+                        </div>
+                    </div>
+
+                    <div class="texto-caixa">
+                        <img src="/imagens/cadeado.png" alt="">
+                        <div class="texto">
+                            <p class="p-bold">Produto reservado após aprovação</p>
+                            <p class="p-text">A separação começa assim que o Pix for confirmado.</p>
+                        </div>
+                    </div>
+
+                    <div class="texto-caixa">
+                        <img src="/imagens/re.png" alt="">
+                        <div class="texto">
+                            <p class="p-bold">Trocas em até 7 dias</p>
+                            <p class="p-text">O item deve estar sem uso e em sua embalagem original.</p>
+                        </div>
+                    </div>
+
+                    <div class="texto-caixa">
+                        <img src="imagens/Check.png" alt="">
+                        <div class="texto">
+                            <p class="p-bold">Compra protegida.</p>
+                            <p class="p-text">Seus dados são utilizados somente para processar o pedido.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="finalizar">
+            <button id="btn-finalizar" type="submit" name="finalizar_pedido">
+                FINALIZAR COMPRA
+            </button>
+
+            <img src="imagens/botao-editar.png" alt="">
+        </div>
     </form>
 
-    <div  class="modal-pix isOpen">
+
+    <div class="modal-pix <?= $pedido_finalizado ? 'isOpen' : '' ?>">
         <h1>O QR CODE FOI GERADO</h1>
-        <div class="img"><img src="/imagens/qrcode.png" alt=""></div>
+
+        <div class="img">
+            <img src="/imagens/qrcode.png" alt="">
+        </div>
+
         <p class="p-modal">O código expirará em 30 minutos</p>
         <button id="btn-ok" class="btn-ok" type="button">
             <p>OK</p>
@@ -242,7 +245,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['finalizar_pedido'])) 
     </div>
 
     <?php include "./view/footer.php" ?>
-    <script src="modal-pix.js"></script>
+
+    <script src="./assets/modal-pix.js"></script>
 </body>
 
 </html>

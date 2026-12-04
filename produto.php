@@ -60,18 +60,18 @@ $produtoSelecionado = $resultado->fetch_object();
 
             <div class="text-info">
                 <h1><?= $produtoSelecionado->nome ?></h1>
-                        <p class="categoriatext"><?= $produtoSelecionado->subcategoria ?></p>
-                        <h2 class="h2"><?= $produtoSelecionado->descricao ?></h2>
-                        <div class="promo-card">
-                            <p>EM PROMOÇÃO</p>
-                        </div>
-                        <h3><?= $produtoSelecionado->preco * 1.20 ?></h3>
-                        <h2><?= $produtoSelecionado->preco ?></h2>
+                <p class="categoriatext"><?= $produtoSelecionado->subcategoria ?></p>
+                <h2 class="h2"><?= $produtoSelecionado->descricao ?></h2>
+                <div class="promo-card">
+                    <p>EM PROMOÇÃO</p>
+                </div>
+                <h3><?= $produtoSelecionado->preco * 1.20 ?></h3>
+                <h2><?= $produtoSelecionado->preco ?></h2>
 
-                        <div class="estoque">
-                            <h4>EM ESTOQUE: <span><?= $produtoSelecionado->quantidadeEstoque ?></span></h4>
+                <div class="estoque">
+                    <h4>EM ESTOQUE: <span><?= $produtoSelecionado->quantidadeEstoque ?></span></h4>
 
-                        </div>
+                </div>
             </div>
             <div class="qtd-produto">
                 <div class="divisor-produto">
@@ -84,9 +84,11 @@ $produtoSelecionado = $resultado->fetch_object();
                         <img src="imagens/Botao-carrinho.png" alt="">
 
                         <button id="btnDiminuir" type="button">-</button>
+
                         <span id="quantidade" data-estoque="<?= $produtoSelecionado->quantidadeEstoque ?>">
                             <?= $produtoSelecionado->quantidadeEstoque > 0 ? 1 : 0 ?>
                         </span>
+
                         <button id="btnAumentar" type="button">+</button>
                     </div>
                 </div>

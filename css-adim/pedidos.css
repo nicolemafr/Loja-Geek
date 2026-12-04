@@ -212,3 +212,76 @@ body {
         }
     }
 }
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    color: white;
+}
+
+.modal.isOpen {
+    display: flex;
+}
+
+.modal-conteudo {
+    background: #AC91CD;
+    width: 400px;
+    max-width: 90%;
+    padding: 30px;
+    border-radius: 12px;
+    position: relative;
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.modal-conteudo h2 {
+    margin-bottom: 25px;
+}
+
+.fechar {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    border: none;
+    background: none;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.modal-conteudo label {
+    display: block;
+    font-family: 'Montserrat', sans-serif;
+    margin-bottom: 10px;
+}
+
+.modal-conteudo select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border-radius: 6px;
+    background: #181620;
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.salvar {
+    width: 100%;
+    padding: 13px;
+    background: #222;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.editar {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
