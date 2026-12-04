@@ -107,7 +107,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['finalizar_pedido'])) 
 
             $conn->commit();
             unset($_SESSION['carrinho']);
-           
 
             $pedido_finalizado = true;
             exit;
