@@ -54,12 +54,6 @@ $resultado = $stmt->get_result();
             </button>
 
             <button type="button"
-                class="<?= $categoria == 'Colecionáveis' ? 'selected' : '' ?>"
-                onclick="filtrarCategoria('Colecionáveis')">
-                Colecionáveis
-            </button>
-
-            <button type="button"
                 class="<?= $categoria == 'Cartas' ? 'selected' : '' ?>"
                 onclick="filtrarCategoria('Cartas')">
                 Cartas
