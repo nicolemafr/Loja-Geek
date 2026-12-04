@@ -154,7 +154,7 @@ body {
         gap: 25px;
         border: 2px solid #AC91CD;
         padding: 25px;
-        width: 65%;
+        width: 61%;
         margin: 20px 10px;
         border-radius: 20px;
 
@@ -279,28 +279,31 @@ body {
     }
 }
 
-.modal-pix {
 
-    gap: 5px;
-    top: 10%;
-    left: 30%;
+.modal-pix {
+    display: none;
+    
+    gap: 13px;
+    top: 20%;
+    left: 33%;
     border: 3px solid #AC91CD;
     background-color: #282632;
     border-radius: 12px;
-    width: 600px;
-    height: 400px;
+    width: 500px;
+    
     position: absolute;
-    display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 20px;
-
+    justify-content: top;
+    padding: 25px 20px 10px 20px;
+    
     .img{
-        width: 400px;
-        height: 400px;
+        display: flex;
+        width: 300px;
+        height: 300px;
         
     }
-
+    
     h1{
         color: #F3F39C;
         font-family: "Press start 2p";
@@ -315,7 +318,7 @@ body {
         height: 60px;
         background-size: 100% 100%;
         
-
+        
         p{
             margin-top: -15px;
             font-family: "Montserrat";
@@ -324,11 +327,15 @@ body {
             font-size: 18px;
         }
     }
-
+    
     .p-modal{
         color: white;
         font-family: "montserrat";
         font-weight: 600;
     }
+    
+}
 
+.modal-pix.isOpen{
+    display: flex;
 }
