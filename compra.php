@@ -110,7 +110,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['finalizar_pedido'])) 
            
 
             $pedido_finalizado = true;
-            exit;
+            echo "<h1>CHEGOU AQUI! PEDIDO FINALIZADO!</h1>";
         } catch (mysqli_sql_exception $e) {
             $conn->rollback();
             $mensagem_erro = "Não foi possível finalizar o pedido. Tente novamente.";
@@ -233,7 +233,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['finalizar_pedido'])) 
     </div>
     </form>
 
-    <div  class="modal-pix" <?= $pedido_finalizado ? 'isOpen' : ''?>>
+    <div  class="modal-pix <?= $pedido_finalizado ? 'isOpen' : ''?>">
         <h1>O QR CODE FOI GERADO</h1>
         <div class="img"><img src="/imagens/qrcode.png" alt=""></div>
         <p class="p-modal">O código expirará em 30 minutos</p>
