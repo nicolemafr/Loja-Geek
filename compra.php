@@ -109,7 +109,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['finalizar_pedido'])) 
             unset($_SESSION['carrinho']);
 
             $pedido_finalizado = true;
-            echo "<h1>CHEGOU AQUI! PEDIDO FINALIZADO!</h1>";
+            header("Location: historico.php");
+            exit;
         } catch (mysqli_sql_exception $e) {
             $conn->rollback();
             $mensagem_erro = "Não foi possível finalizar o pedido. Tente novamente.";
