@@ -1,7 +1,46 @@
 <?php
 require "./data/conexao.php";
-$sql = "SELECT produtos.*, categorias.nome AS categoria, NOT EXISTS (SELECT 1 FROM itens_pedido WHERE itens_pedido.id_produto = produtos.id_produto) AS pode_excluir FROM produtos INNER JOIN categorias ON categorias.id_categoria = produtos.id_categoria";
-$resultado = $conn->query($sql);
+
+$busca = $_GET['busca'] ?? '';
+$categoriaFiltro = $_GET['categoria'] ?? '';
+
+$sql = "SELECT produtos.*,
+        categorias.nome AS categoria,
+        NOT EXISTS (
+            SELECT 1
+            FROM itens_pedido
+            WHERE itens_pedido.id_produto = produtos.id_produto
+        ) AS pode_excluir
+        FROM produtos
+        INNER JOIN categorias
+        ON categorias.id_categoria = produtos.id_categoria
+        WHERE 1=1";
+
+$params = [];
+$types = "";
+
+if (!empty($busca)) {
+    $sql .= " AND produtos.nome LIKE ?";
+    $pesquisa = "%$busca%";
+    $params[] = $pesquisa;
+    $types .= "s";
+}
+
+if (!empty($categoriaFiltro) && $categoriaFiltro != 'none') {
+    $sql .= " AND produtos.id_categoria = ?";
+    $params[] = $categoriaFiltro;
+    $types .= "i";
+}
+
+$sql .= " ORDER BY produtos.id_produto DESC";
+$stmt = $conn->prepare($sql);
+
+if (!empty($params)) {
+    $stmt->bind_param($types, ...$params);
+}
+
+$stmt->execute();
+$resultado = $stmt->get_result();
 
 if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['excluir_produto'])) {
     $id = intval($_POST['id_produto']);
@@ -16,8 +55,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['excluir_produto'])) {
     }
 }
 
-require "./data/conexao.php";
-
 $erro = "";
 
 if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['adicionar_produto'])) {
@@ -25,10 +62,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['adicionar_produto']))
     $descricao = trim($_POST['descricao']);
     $preco = str_replace(',', '.', $_POST['preco']);
     $estoque = filter_var($_POST['quantidade_estoque'], FILTER_VALIDATE_INT);
-
     $id_categoria = filter_var($_POST['id_categoria'], FILTER_VALIDATE_INT);
     $id_subcategoria = filter_var($_POST['id_subcategoria'], FILTER_VALIDATE_INT);
-
     $imagem = "";
 
     try {
@@ -45,7 +80,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['adicionar_produto']))
         }
 
         $sqlVerificar = "SELECT id_subcategoria FROM subcategorias WHERE id_subcategoria = ? AND id_categoria = ?";
-
         $stmtVerificar = $conn->prepare($sqlVerificar);
         $stmtVerificar->bind_param("ii", $id_subcategoria, $id_categoria);
         $stmtVerificar->execute();
@@ -56,7 +90,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['adicionar_produto']))
         }
 
         if ($_FILES['imagem']['error'] !== UPLOAD_ERR_NO_FILE) {
-
             if ($_FILES['imagem']['error'] !== UPLOAD_ERR_OK) {
                 throw new Exception("Erro ao enviar a imagem.");
             }
@@ -98,11 +131,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['adicionar_produto']))
             $imagem = "uploads/" . $nomeImagem;
         }
 
-        $sql = "INSERT INTO produtos
-                (nome, descricao, preco, quantidade_estoque, imagem, id_categoria, id_subcategoria) VALUES (?, ?, ?, ?, ?, ?, ?)";
-
+        $sql = "INSERT INTO produtos (nome, descricao, preco, quantidade_estoque, imagem, id_categoria, id_subcategoria) VALUES (?, ?, ?, ?, ?, ?, ?)";
         $stmt = $conn->prepare($sql);
-
         $stmt->bind_param(
             "ssdisii",
             $nome,
@@ -113,7 +143,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['adicionar_produto']))
             $id_categoria,
             $id_subcategoria
         );
-
         $stmt->execute();
 
         header("Location: " . $_SERVER['PHP_SELF'] . "?sucesso=1");
@@ -122,7 +151,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['adicionar_produto']))
         if ($imagem !== "" && file_exists(__DIR__ . "/" . $imagem)) {
             unlink(__DIR__ . "/" . $imagem);
         }
-
         $erro = $e->getMessage();
     }
 }
@@ -164,19 +192,37 @@ $subcategorias = $conn->query("SELECT * FROM subcategorias ORDER BY nome");
             <section>
                 <div class="itens">
                     <div class="filtro">
-                        <input type="text" name="" id="" placeholder="Buscar produtos...">
+                        <form action="" method="GET">
+                            <input
+                                type="text"
+                                name="busca"
+                                id="busca"
+                                placeholder="Buscar produtos..."
+                                value="<?= htmlspecialchars($busca) ?>">
 
-                        <select id="filtro" name="flitro">
-                            <option value="none">Todos</option>
-                            <option value="utensilios">Utensílios</option>
-                            <option value="decoraçao">Decoração</option>
-                            <option value="funko pop">Funko Pop</option>
-                            <option value="acessorios">Acessórios</option>
-                            <option value="vestuario">Vestuário</option>
-                            <option value="cartas">Cartas</option>
-                            <option value="comics">Comics</option>
-                            <option value="comics">Mangás</option>
-                        </select>
+                            <select
+                                id="filtro"
+                                name="categoria"
+                                onchange="this.form.submit()">
+                                <option value="none">
+                                    Todas as categorias
+                                </option>
+
+                                <?php
+                                $categoriasFiltro = $conn->query(
+                                    "SELECT * FROM categorias ORDER BY nome"
+                                );
+
+                                while ($cat = $categoriasFiltro->fetch_assoc()) {
+                                ?>
+                                    <option
+                                        value="<?= $cat['id_categoria'] ?>"
+                                        <?= $categoriaFiltro == $cat['id_categoria'] ? 'selected' : '' ?>>
+                                        <?= htmlspecialchars($cat['nome']) ?>
+                                    </option>
+                                <?php } ?>
+                            </select>
+                        </form>
                     </div>
 
                     <?php for ($i = 0; $i < $resultado->num_rows; $i++) {

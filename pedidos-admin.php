@@ -1,7 +1,43 @@
 <?php
 require "./data/conexao.php";
-$sql = "select pedidos.*, usuarios.nome from pedidos inner join usuarios on pedidos.id_usuario = usuarios.id_usuario";
-$resultado = $conn->query($sql);
+
+$busca = $_GET['busca'] ?? '';
+$status = $_GET['status'] ?? '';
+
+$sql = "SELECT pedidos.*, usuarios.nome FROM pedidos INNER JOIN usuarios ON pedidos.id_usuario = usuarios.id_usuario WHERE 1=1";
+
+$params = [];
+$types = "";
+
+if (!empty($busca)) {
+    $sql .= " AND (
+        CAST(pedidos.id_pedido AS CHAR) LIKE ?
+        OR usuarios.nome LIKE ?
+    )";
+
+    $pesquisa = "%$busca%";
+
+    $params[] = $pesquisa;
+    $params[] = $pesquisa;
+    $types .= "ss";
+}
+
+if (!empty($status) && $status != 'none') {
+    $sql .= " AND pedidos.status = ?";
+
+    $params[] = $status;
+    $types .= "s";
+}
+
+$sql .= " ORDER BY pedidos.id_pedido DESC";
+$stmt = $conn->prepare($sql);
+
+if (!empty($params)) {
+    $stmt->bind_param($types, ...$params);
+}
+
+$stmt->execute();
+$resultado = $stmt->get_result();
 ?>
 
 <!DOCTYPE html>
@@ -35,17 +71,46 @@ $resultado = $conn->query($sql);
             <h1>GERENCIAR PEDIDOS</h1>
 
             <div class="filtro">
-                <form action="">
-                    <input type="text" name="" id="" placeholder="Buscar pedido, usuário ou produto...">
-                </form>
+                <form action="" method="GET">
 
-                <select id="filtro" name="flitro">
-                    <option value="none">Todos os status</option>
-                    <option value="entrege">Entregue</option>
-                    <option value="em trânsito">Em trânsito</option>
-                    <option value="processando">Processando</option>
-                    <option value="cancelado">Cancelado</option>
-                </select>
+                    <input
+                        type="text"
+                        name="busca"
+                        id="busca"
+                        placeholder="Buscar pedido ou usuário..."
+                        value="<?= htmlspecialchars($busca) ?>"
+                        autocomplete="off">
+
+                    <select id="filtro" name="status" onchange="this.form.submit()">
+                        <option value="none" <?= $status == 'none' || $status == '' ? 'selected' : '' ?>>
+                            Todos os status
+                        </option>
+
+                        <option value="pendente" <?= $status == 'pendente' ? 'selected' : '' ?>>
+                            Pendente
+                        </option>
+
+                        <option value="pago" <?= $status == 'pago' ? 'selected' : '' ?>>
+                            Pago
+                        </option>
+
+                        <option value="entregue" <?= $status == 'entregue' ? 'selected' : '' ?>>
+                            Entregue
+                        </option>
+
+                        <option value="enviado" <?= $status == 'enviado' ? 'selected' : '' ?>>
+                            Em trânsito
+                        </option>
+
+                        <option value="processando" <?= $status == 'processando' ? 'selected' : '' ?>>
+                            Processando
+                        </option>
+
+                        <option value="cancelado" <?= $status == 'cancelado' ? 'selected' : '' ?>>
+                            Cancelado
+                        </option>
+                    </select>
+                </form>
             </div>
 
             <div class="tabela">
