@@ -127,6 +127,10 @@ footer {
             font-family: 'Montserrat', sans-serif;
             border: none;
             padding: 0;
+
+            a{
+                cursor: pointer;
+            }
         }
 
         .atendimento {

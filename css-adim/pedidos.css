@@ -84,6 +84,10 @@ body {
                 border-radius: 10px;
                 font-size: 16px;
                 color: white;
+
+                &::placeholder {
+                    font-family: "Pixelify Sans";
+                }
             }
 
             select {
@@ -133,7 +137,7 @@ body {
                 text-align: center;
             }
 
-            .NP{
+            .NP {
                 width: 100px;
                 text-align: left;
             }
@@ -172,7 +176,7 @@ body {
                 font-weight: 600;
             }
 
-            .editar{
+            .editar {
                 width: 50px;
                 margin-left: 1px;
             }

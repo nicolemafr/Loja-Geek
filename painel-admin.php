@@ -62,7 +62,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['excluir_produto'])) {
         <main>
             <h1>GERENCIAR ESTOQUE</h1>
 
-            <a href="produtos.php" class="adicionar">
+            <a href="produtos-admin.php" class="adicionar">
                 ADICIONAR PRODUTO +
                 <img src="imagens-adim/Botão8.png" alt="" class="AddF">
             </a>

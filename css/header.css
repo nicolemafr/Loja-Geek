@@ -94,6 +94,7 @@ header {
             outline: none;
             background-color: transparent;
             color: white;
+            font-family: 'Montserrat', sans-serif;
 
             &::placeholder {
                 background-color: #1F1E2D;

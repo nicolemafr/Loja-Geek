@@ -253,7 +253,7 @@ $produtoSelecionado = $resultado->fetch_object();
         </div>
         <div class="cards-promo">
             <div class="img-promo">
-                <img src="./img/cosplay9.png" alt="">
+                <img src="./img/vestuario9.png" alt="">
             </div>
             <div class="escrita-promo">
                 <h4>Fantasia AOT</h4>

@@ -144,7 +144,6 @@
 
 
     .qtd-produto {
-
         p {
             font-family: "Montserrat";
             font-weight: bold;
@@ -153,13 +152,11 @@
 
         display: flex;
         gap: 50px;
-       
         margin-bottom: 15px;
         align-items: flex-start;
     }
 
     .divisor-produto {
-
         display: flex;
         flex-direction: column;
         gap: 10px;
@@ -328,6 +325,7 @@
 
     .img-promo {
         img {
+            height: 250px;
             width: 250px;
             padding: 14px;
         }

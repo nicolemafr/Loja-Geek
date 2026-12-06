@@ -30,9 +30,9 @@
             <div class="institucional">
                 <h2>INSTITUCIONAL</h2>
                 <a href="/sobre.php">SOBRE NÓS</a>
-                <p>CONTATO</p>
-                <p>POLÍTICA DE PRIVACIDADE</p>
-                <p>TROCAS E DEVOLUÇÕES</p>
+                <a>CONTATO</a>
+                <a>POLÍTICA DE PRIVACIDADE</a>
+                <a>TROCAS E DEVOLUÇÕES</a>
             </div>
 
             <div class="atendimento">

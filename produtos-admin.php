@@ -164,7 +164,7 @@ $subcategorias = $conn->query("SELECT * FROM subcategorias ORDER BY nome");
             <section>
                 <div class="itens">
                     <div class="filtro">
-                        <input type="text" name="" id="" placeholder="">
+                        <input type="text" name="" id="" placeholder="Buscar produtos...">
 
                         <select id="filtro" name="flitro">
                             <option value="none">Todos</option>
@@ -207,7 +207,6 @@ $subcategorias = $conn->query("SELECT * FROM subcategorias ORDER BY nome");
                 </div>
 
                 <div class="adicionar">
-
                     <div class="top">
                         <h2>+ ADICIONAR PRODUTO</h2>
                     </div>
@@ -293,7 +292,6 @@ $subcategorias = $conn->query("SELECT * FROM subcategorias ORDER BY nome");
                     <?php if (isset($_GET['sucesso'])) { ?>
                         <p class="sucesso">Produto cadastrado com sucesso!</p>
                     <?php } ?>
-
                 </div>
             </section>
         </main>
