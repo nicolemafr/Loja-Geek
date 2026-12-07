@@ -88,7 +88,11 @@ $estoque = $resultado2->fetch_assoc();
                             <?= $produto['quantidade_estoque'] ?>
                         </p>
 
-                        <p class="em-estoque">Em estoque</p>
+                        <?php if ($produto['quantidade_estoque'] >= 15) { ?>
+                            <p class="em-estoque">Em estoque</p>
+                        <?php } else { ?>
+                            <p class="ultimas">Estoque baixo</p>
+                        <?php } ?>
 
                         <div class="acoes">
                             <img src="imagens-adim/Lixeira-perfil.png" alt="Excluir">

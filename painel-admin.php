@@ -110,10 +110,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['excluir_produto'])) {
 
                         <p><?= htmlspecialchars($produto['nome']) ?></p>
                         <p class="quantidade"><?= htmlspecialchars($produto['quantidade_estoque']) ?></p>
-                        <?php if ($produto['quantidade_estoque'] > 0) { ?>
+                        <?php if ($produto['quantidade_estoque'] >= 15) { ?>
                             <p class="em-estoque">Em estoque</p>
                         <?php } else { ?>
-                            <p>Sem estoque</p>
+                            <p class="ultimas">Estoque baixo</p>
                         <?php } ?>
 
                         <?php if ($produto['pode_excluir']) { ?>
